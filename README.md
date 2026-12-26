@@ -17,7 +17,7 @@
 
 You ask in your own words. The skill brings the method: which questions to ask, how to open, what to show, what to cut and how to check it.
 
-They are text files. No API key, and nothing sent anywhere. Only `video-editor` comes with a small script, which cuts the video on your own computer.
+They are text files. No API key, and nothing sent anywhere. Only `video-editor` comes with scripts, which cut the video on your own computer.
 
 ## See what comes back
 
@@ -81,7 +81,7 @@ The idea, typed as it came: *"I take a photo of my handwritten supplier list, gi
 
 | Skill | What you get | Try saying |
 |---|---|---|
-| [hook-writer](skills/hook-writer) | 3 opening lines from 3 of the 8 templates | "Give me hooks for this video" |
+| [hook-writer](skills/hook-writer) | 3 opening lines from 3 of the 23 templates, with on-screen text and first shot | "Give me hooks for this video" |
 | [reel-script](skills/reel-script) | Hooks, timed script, shot list | "Write a reel script about..." |
 | [carousel-writer](skills/carousel-writer) | 3 covers and every slide, with what it shows | "Make this a carousel" |
 | [caption-writer](skills/caption-writer) | A caption that is useful on its own | "Write the caption" |
@@ -142,7 +142,19 @@ Open the skill's `SKILL.md`, copy it, and paste it at the start of the chat. If 
 
 Run `brand-voice` once at the beginning. The writing skills look for the file it makes. Each skill also works alone.
 
-To get a finished video file from `video-editor`, use it in Claude Code with [ffmpeg](https://ffmpeg.org) and Python with Pillow installed. Anywhere else it gives you the edit plan.
+### The first time with video-editor
+
+In Claude Code it makes the finished video file. The first time, it checks your computer, tells you what is missing and asks before it installs anything:
+
+| Tool | What it does |
+|---|---|
+| [ffmpeg](https://ffmpeg.org) | Cuts and joins the video |
+| [Pillow](https://python-pillow.github.io) | Draws the captions and the hook text |
+| [Whisper](https://github.com/SYSTRAN/faster-whisper) | Writes what you say, with the time of every word |
+
+You only need [Python 3.10 or newer](https://www.python.org/downloads/). The rest is under 1 GB, takes a few minutes once, and goes in one folder, `.content-os-skills` in your home folder. Delete it and everything is gone.
+
+Anywhere else, the skill gives you an exact edit plan to follow in CapCut or your own editor.
 
 ## Make them yours
 

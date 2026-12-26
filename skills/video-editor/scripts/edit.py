@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn edit.json into a finished 1080x1920 video. Fields: references/edit-plan.md
 
-Needs ffmpeg, ffprobe and Pillow. Runs locally and never changes the source file.
+Run setup.py once first. Works on this computer and never changes the source file.
 """
 import json
 import subprocess
@@ -9,7 +9,14 @@ import sys
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+import setup
+
+setup.enter()
+import av  # noqa: E402
+import imageio_ffmpeg  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+
+FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 W, H, FPS = 1080, 1920, 30
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
@@ -28,13 +35,19 @@ def stop(message):
 def run(command):
     done = subprocess.run(command, capture_output=True, text=True)
     if done.returncode:
-        stop(f"{command[0]} failed:\n{done.stderr[-1500:]}")
+        stop(f"ffmpeg failed:\n{done.stderr[-1500:]}")
     return done.stdout
 
 
 def probe(path):
-    data = json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)]))
-    return data["streams"], float(data["format"]["duration"])
+    """Seconds, whether it has picture and sound, and whether it is HDR."""
+    try:
+        with av.open(str(path)) as media:
+            video, seconds = media.streams.video, (media.duration or 0) / av.time_base
+            hdr = bool(video) and video[0].codec_context.color_trc in (16, 18)  # PQ, HLG
+            return seconds, bool(video) and bool(media.streams.audio), hdr
+    except av.FFmpegError as error:
+        stop(f"cannot open {path.name}: {error}")
 
 
 def load_words(path):
@@ -133,11 +146,10 @@ def main():
             stop(f"cannot find {path}")
         if path.resolve() == output.resolve():
             stop("output would write over one of your files")
-    streams, length = probe(source)
-    video = next((s for s in streams if s["codec_type"] == "video"), None)
-    if not video or not any(s["codec_type"] == "audio" for s in streams):
+    length, complete, hdr = probe(source)
+    if not complete:
         stop("the source needs both picture and sound")
-    if video.get("color_transfer") in ("arib-std-b67", "smpte2084"):
+    if hdr:
         print("Note: this is HDR footage, so colours may look pale. Export it as SDR first for correct colour.")
     keep = [(float(a), float(b)) for a, b in plan["keep"]]
     if not keep:
@@ -159,7 +171,7 @@ def main():
         if not font:
             stop("no bold font found, set \"font\" in edit.json")
 
-    command, graph = ["ffmpeg", "-y", "-v", "error"], []
+    command, graph = [FFMPEG, "-y", "-v", "error"], []
     for a, b in keep:
         command += ["-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(source)]
     for i, (a, b) in enumerate(keep):
@@ -214,14 +226,14 @@ def main():
         small = ImageFont.truetype(font, 20) if font else ImageFont.load_default()
         for i, moment in enumerate(moments):
             frame = Path(temporary) / f"f{i}.png"
-            run(["ffmpeg", "-y", "-v", "error", "-ss", f"{moment:.3f}", "-i", str(output), "-frames:v", "1",
+            run([FFMPEG, "-y", "-v", "error", "-ss", f"{moment:.3f}", "-i", str(output), "-frames:v", "1",
                  "-vf", "scale=270:480", str(frame)])
             x, y = i % columns * 270, i // columns * 510
             sheet.paste(Image.open(frame), (x, y + 30))
             ImageDraw.Draw(sheet).text((x + 8, y + 4), f"{moment:.2f}s", fill="black", font=small)
         sheet_path = output.with_name(output.stem + "-frames.jpg")
         sheet.save(sheet_path, quality=88)
-    print(f"{output.name}: {length:.1f}s became {probe(output)[1]:.1f}s, {len(captions)} captions")
+    print(f"{output.name}: {length:.1f}s became {probe(output)[0]:.1f}s, {len(captions)} captions")
     print(f"Look at {sheet_path.name} before you deliver")
 
 

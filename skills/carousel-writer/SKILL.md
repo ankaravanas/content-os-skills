@@ -4,7 +4,7 @@ description: Plans and writes carousels for Instagram and LinkedIn, slide by sli
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Carousel writer

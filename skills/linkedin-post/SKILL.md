@@ -4,7 +4,7 @@ description: Writes LinkedIn posts from a real experience, lesson, result or opi
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # LinkedIn post

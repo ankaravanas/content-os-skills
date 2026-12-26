@@ -4,7 +4,7 @@ description: Writes a complete short-form video script for Instagram Reels, TikT
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Reel script

@@ -1,11 +1,11 @@
 ---
 name: video-editor
-description: Edits talking-head footage into a finished vertical video for Reels, TikTok or Shorts, by choosing the takes, cutting pauses and repetition, and adding captions, on-screen hook and inserts. Makes the video file when it can run ffmpeg, or an exact edit plan to follow in CapCut or another editor. Use when someone has raw video or a transcript and asks to edit, cut, trim, add captions or B-roll, or wants an edit plan.
+description: Edits talking-head footage into a finished vertical video for Reels, TikTok or Shorts, by choosing the takes, cutting pauses and repetition, and adding captions, on-screen hook and inserts. Sets up the tools it needs the first time, then makes the video file, or writes an exact edit plan to follow in CapCut or another editor. Use when someone has raw video or a transcript and asks to edit, cut, trim, add captions or B-roll, or wants an edit plan.
 license: MIT
-compatibility: The edit plan works anywhere. Making the video file needs ffmpeg, Python 3 with Pillow, and a transcript with word times.
+compatibility: The edit plan works anywhere. Making the video file needs an app that can run commands on your computer, such as Claude Code, with Python 3.10 or newer. The skill installs the rest.
 metadata:
   author: Andreas Karavanas
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Video editor
@@ -14,14 +14,36 @@ Keep the best take of every sentence, take out everything said twice, and show w
 
 If there is a script, it is the plan. What the person said on camera wins over what was written.
 
+## First time. Get the tools ready
+
+Do this before you ask for footage. Skip it when you cannot run commands, or when they only want an edit plan.
+
+1. Run `python3 scripts/setup.py` from this skill's folder. On Windows the command may be `python` or `py`. It only looks and changes nothing.
+2. **It says READY:** go to step 1 and do not mention the setup.
+3. **It says NOT READY:** stop here. Explain in plain words, ask once if you may install, and wait for the answer:
+   - **ffmpeg** cuts and joins the video. **Pillow** draws the captions. **Whisper** listens and writes what is said, with the time of every word.
+   - It downloads under 1 GB, once, and takes a few minutes. After that, everything runs on their computer and the video is not uploaded by these tools.
+   - It goes in one folder, `.content-os-skills` in their home folder. Nothing else on the computer changes, and deleting the folder removes it.
+   Ask even if you find similar tools on the computer. The scripts are tested with this set, so do not rewrite them around another one.
+4. After a yes, run `python3 scripts/setup.py --install`. It finishes with a small test edit. Tell them "Ready" and ask for the footage.
+5. **No, or it fails:** say in one sentence what stopped it, and carry on with the edit plan. If Python is missing or old, send them to python.org/downloads and offer to continue after.
+
 ## Step 1. See what you have
 
 - **You can run commands and have the file:** make the video. Work on a copy and never write over the original.
 - **You cannot:** give the edit plan from `references/edit-plan.md`, for them to follow in their editor.
 
-Ask for what is missing: the footage, a transcript with times, the screens or photos the video talks about, and where it will be posted.
+Ask for what is missing: the footage, the screens or photos the video talks about, and where it will be posted.
 
-For the transcript, use what they already have, such as Whisper with word times: `whisper raw.mp4 --word_timestamps True --output_format json`. Ask before you install anything.
+Then write down what is said:
+
+```
+python3 scripts/transcribe.py raw.mp4
+```
+
+It saves `raw.json` next to the video. Read it and correct names and brands there, because the captions come from it. If many words are wrong, move that file and run again with `--model large-v3-turbo`, which is slower and downloads about 1.6 GB more.
+
+If you cannot run commands, ask for a transcript with times. CapCut and most editors can export one.
 
 ## Step 2. Choose what stays
 

@@ -4,7 +4,7 @@ description: Front door of the Content OS skills. Use when someone wants to crea
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Start here

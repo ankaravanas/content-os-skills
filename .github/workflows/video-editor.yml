@@ -1,0 +1,34 @@
+name: Video editor setup
+
+on:
+  push:
+    paths: ["skills/video-editor/scripts/**", ".github/workflows/video-editor.yml"]
+  pull_request:
+    paths: ["skills/video-editor/scripts/**"]
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  first-time:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-latest, python: "3.13"}
+          - {os: windows-latest, python: "3.13"}
+          - {os: ubuntu-latest, python: "3.13"}
+          - {os: ubuntu-latest, python: "3.10"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python skills/video-editor/scripts/setup.py
+      - run: python skills/video-editor/scripts/setup.py --install
+      - run: python skills/video-editor/scripts/setup.py

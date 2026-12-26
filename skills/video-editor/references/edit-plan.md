@@ -40,7 +40,7 @@
 |---|---|
 | `source` | The original. It is never changed |
 | `keep` | Pieces of the original in seconds, in the order they will play |
-| `words` | Whisper JSON of the original with word times. Leave it out for no captions |
+| `words` | The JSON that `transcribe.py` wrote for the original. Leave it out for no captions |
 | `hook.until` | Second of the final video when the hook text leaves |
 | `inserts.at`, `for` | Start and length, in seconds of the final video |
 | `inserts.mode` | `full` covers the screen, `top` puts it above the speaker, `card` floats it at the top |

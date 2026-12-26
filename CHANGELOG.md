@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## [1.2.0] - 2026-12-26
+
+- **hook-writer:** 23 templates instead of 8, each with its shape, examples and what ruins it. It now gives the first shot too, a recipe for on-screen text, and versions for carousels, LinkedIn, YouTube and email.
+- **video-editor:** a first-time setup that checks your computer, asks once, installs ffmpeg, Pillow and Whisper in one private folder, and tests them. It now writes the transcript itself.
+
 ## [1.1.0] - 2026-12-26
 
 - **New:** video-editor, which cuts raw footage into a finished vertical video or gives an edit plan.

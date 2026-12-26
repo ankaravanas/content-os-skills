@@ -1,17 +1,17 @@
 ---
 name: hook-writer
-description: Writes and fixes opening lines for reels, TikToks, carousels, YouTube intros and posts, using 8 hook templates and a 10-point check. Use when someone asks for hooks, a stronger first line, on-screen text or a cover title, or says people scroll past.
+description: Writes and fixes opening lines for reels, TikToks, carousels, YouTube intros, LinkedIn posts and newsletters, using 23 hook templates, an on-screen text recipe and a 10-point check. Use when someone asks for hooks, a stronger first line, on-screen text, a cover title or a subject line, or says people scroll past.
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Hook writer
 
-Give 3 hooks that come from 3 different templates, say which one you would shoot and why.
+Give 3 hooks that come from 3 different templates, say which one you would use and why.
 
-For templates and worked examples read `references/examples.md`. If there is a `brand-voice.md`, read it first and write in that voice.
+Always read `references/templates.md` before you write, even for one hook: 23 templates, each with its shape, when it works, 2 examples and what ruins it. For weak lines made strong, and for carousels, LinkedIn, YouTube and email, read `references/examples.md`. If there is a `brand-voice.md`, read it first and write in that voice.
 
 ## Step 1. Start from what the viewer wants
 
@@ -19,63 +19,77 @@ Before any hook, complete this line: "The viewer wants to ___, and today they __
 
 Example: "The viewer wants to leave work with no emails pending, and today they write each follow-up by hand."
 
-The topic of the hook is the first half of that line. People care about their next step far more than about the tool.
+The hook comes from the first half of that line. "Put receipts in Excel" is the job. "Send your accountant a finished file" is what they want.
 
-If you do not know what is shown in the piece, ask for it. A hook promises something the piece must deliver.
+## Step 2. Find the raw material
 
-## Step 2. Know the kind of piece
+A strong hook needs one true, specific thing. Look for it in what they gave you, and ask if it is missing:
 
-| Kind | Templates that fit |
+- the finished result, and how it looks on screen
+- the poor thing it started from: a scribble, a bad photo, 3 lines of notes
+- a number they counted: pages, tools, minutes, mistakes
+- a habit the viewer has today, with a detail they would recognise
+- a moment: who said what, when, where
+- the part that surprised them
+
+No such thing in the material? Say so and ask one question. A clever line over nothing loses people by second 5.
+
+## Step 3. Pick the templates
+
+| The piece is | Look first at |
 |---|---|
-| Method, how to | 2, 3, 5, 6 |
-| A tool | 1, 4, 3 |
-| Same job done in a new way | 1, 5, 3 |
-| Comparison | 8, 6, 4 |
-| Personal story | 5, 7, 1 |
-| News | 7, 1, 3 |
+| A method or how-to | It has a name, If you want, Still doing it, Do it with this |
+| About one tool | Result first, The best one for, Small in and big out |
+| A visual result | Result first, What you just saw, Side by side, Hold that number |
+| A comparison | One against the other, Side by side, Two voices |
+| A list | A number of things, Names in a row |
+| A personal story | I stopped and I started, Someone's reaction, It just happened |
+| An opinion | Stop, I bet, The end of |
+| News | It just happened, It used to, The end of |
+| About money or sales | What it costs you, If you want, Someone's reaction |
 
-## Step 3. The 8 templates
+Take 3 from different groups. At least one should be a template you would not have thought of first.
 
-1. **Result first.** From something poor to something finished, with the tool.
-2. **It has a name.** Do the thing they want, with the [name] method.
-3. **If you want.** Names the wish or the situation, then points to the step.
-4. **The best one for.** One tool, one job.
-5. **Still doing it?** The old habit, with a detail they recognise.
-6. **A number of things.** Only when the piece really is a list.
-7. **It just happened.** News with a date or a change they can see.
-8. **One against the other.** 2 options, same job, one winner.
+## Step 4. Write each one in full
 
-## Step 4. Write in pairs
+For video, every option has 3 parts:
 
-For video, every option has 2 parts:
+- **Spoken:** the first sentence, plus the second one. The second answers the first and opens the next question.
+- **On screen:** up to 10 words, ideally 6 to 8, on 2 lines. Same topic, other words.
+- **First shot:** what we see in second 0. Something that moves, or the result itself.
 
-- **Spoken:** the first sentence, plus the second one that follows it.
-- **On screen:** up to 10 words, ideally 6 to 8. Same topic, other words. Reading and hearing the same sentence wastes one of the 2.
+For on-screen text, 3 things pull people in: a verb that tells them what to do, the name of the tool, and a real time. Put all 3 in one of your 3 options: "Send your accountant a finished Excel with ChatGPT in 15 minutes". Add "free" when it is.
 
-For carousels, posts and articles give the first line and the line after it.
+For carousels, posts and emails give the first line and the line after it.
 
 ## Step 5. The 10 rules
 
 1. The topic is clear within the first 6 words.
-2. The first sentence also gives one reason to stay.
+2. The first sentence also gives one reason to stay: a result, a number, a habit, a surprise.
 3. It speaks about the viewer or something they want.
-4. The 3 options come from 3 templates.
+4. "This" points to something already on screen.
 5. The tool is named in 2 of the 3 on-screen texts, when there is a tool.
-6. A time appears only if you measured it.
-7. The second sentence answers the first and opens the next question.
-8. For sales topics, name a moment and a person. "The client asks for a discount on Friday afternoon" beats "increase sales".
+6. A time or number appears only if it is true, and says what it counts.
+7. Name the trade or the moment. "If you run a pilates studio" reaches someone, "if you have a business" reaches nobody.
+8. For sales topics, show a moment and a person. "The client asks for a discount on Friday afternoon" beats "increase sales".
 9. No empty words: amazing, game changer, secret, ultimate, you won't believe.
 10. Read it aloud. If you need a second breath or a second listen, cut.
 
 ## What to deliver
 
-| | Spoken: sentence 1 and 2 | On screen | Template |
-|---|---|---|---|
+| | Spoken: sentence 1 and 2 | On screen | First shot | Template |
+|---|---|---|---|---|
 
-Mark one with ⭐ and give the reason in one sentence. If the person brought their own hook, first say what works in it, then give the 3.
+Mark one with ⭐ and give the reason in one sentence. Then one line on delivery: which word to stress, or where to pause. Suggest 2 takes of the ⭐ in different speed and tone, and keep the livelier one.
+
+- **They brought a hook:** say first what works in it, then give the 3.
+- **They want more:** go up to 10, each from another template.
+- **They post often:** 2 pieces in the same week should not open with the same word.
 
 ## Check before you deliver
 
 - Would someone who does not know you understand it on the first listen?
+- Read only sentences 1 and 2. Do you want the third?
 - Does the piece deliver exactly this, within the first seconds?
 - Are the 3 really different, or the same hook 3 times?
+- Is every "I did", reaction and number true for the person who will say it?
