@@ -4,7 +4,7 @@ description: Builds a reusable brand-voice.md from real samples a person or a co
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Brand voice

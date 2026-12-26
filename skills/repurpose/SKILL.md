@@ -1,13 +1,13 @@
 ---
-name: content-chain
+name: repurpose
 description: Turns one finished piece into a chain of pieces for other channels, each one rebuilt for its format, with an order and a schedule. Use when someone wants to repurpose or reuse an article, video, talk, podcast, newsletter or post, asks how to get more out of one idea, or wants a content plan from a single topic.
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Content chain
+# Repurpose
 
 One strong piece can feed several channels. Each link in the chain gets its own angle, because the same text pasted 5 times loses people on every one.
 

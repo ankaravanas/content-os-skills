@@ -4,7 +4,7 @@ description: Writes captions for Instagram, TikTok and Facebook posts, reels and
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Caption writer

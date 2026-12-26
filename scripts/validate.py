@@ -64,7 +64,7 @@ for skill in skills:
         fail(path, "is over 200 lines")
     if "## Check before you deliver" not in text:
         fail(path, "has no 'Check before you deliver' section")
-    for ref in set(re.findall(r"`(references/[^`]+)`", text)):
+    for ref in set(re.findall(r"(?:`|python3 )((?:references|scripts)/[\w.-]+)", text)):
         if not (skill / ref).exists():
             fail(path, f"points to missing {ref}")
     for ref in skill.glob("references/*"):

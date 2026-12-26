@@ -4,7 +4,7 @@ description: Front door of the Content OS skills. Use when someone wants to crea
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Start here
@@ -36,7 +36,7 @@ If the person says "you choose", choose, say why in one line and carry on.
 | Something you can show working in under 80 seconds | Reel or TikTok | `reel-script` |
 | Steps, a list or a before and after people will save | Carousel | `carousel-writer` |
 | An opinion or a lesson from work | LinkedIn post | `linkedin-post` |
-| A question people type into search | Article | `blog-article`, then `blog-seo` |
+| A question people type into search | Article | `blog-article` |
 | A process that needs a screen and 5 minutes or more | YouTube video | `youtube-script` |
 | News for people who already follow you | Newsletter | `newsletter-writer` |
 
@@ -50,7 +50,7 @@ Use the brief in `references/examples.md`. Every line is filled from what the pe
 
 Name the skill that comes next and start it if it is installed. If it is not installed, write the piece yourself from the brief and say which skill would do it in more depth.
 
-Order for a full piece: `brand-voice` once, then `hook-writer`, then the format skill, then `human-writing`, then `content-qa`, then `content-chain` for the other formats.
+Order for a full piece: `brand-voice` once, then `hook-writer`, then the format skill, then `video-editor` for a video you filmed, then `human-writing`, then `content-qa`, then `repurpose` for the other formats.
 
 ## Check before you deliver
 

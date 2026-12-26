@@ -4,7 +4,7 @@ description: Writes short newsletters that get opened and clicked, with 3 subjec
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Newsletter writer

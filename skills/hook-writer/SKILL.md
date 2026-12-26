@@ -4,7 +4,7 @@ description: Writes and fixes opening lines for reels, TikToks, carousels, YouTu
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Hook writer

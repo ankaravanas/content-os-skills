@@ -1,4 +1,4 @@
-# Blog SEO: template and example
+# SEO: template and example
 
 ```markdown
 # SEO plan: [article]

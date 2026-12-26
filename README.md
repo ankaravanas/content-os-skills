@@ -1,7 +1,7 @@
-<p align="center"><img src="assets/hero.png" alt="Turn a rough idea into finished content. 16 free skills for Claude and ChatGPT." width="100%"></p>
+<p align="center"><img src="assets/hero.png" alt="Turn a rough idea into finished content. 15 free skills for Claude and ChatGPT." width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/ankaravanas/content-os-skills/releases/latest/download/all-skills.zip"><b>Download all 16</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/ankaravanas/content-os-skills/releases/latest/download/all-skills.zip"><b>Download all 15</b></a> &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
   <a href="#pick-a-skill"><b>Pick a skill</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/ankaravanas/content-os-skills/issues/new/choose"><b>Suggest one</b></a>
@@ -17,7 +17,7 @@
 
 You ask in your own words. The skill brings the method: which questions to ask, how to open, what to show, what to cut and how to check it.
 
-They are plain text files. No API key, no code to run, nothing sent anywhere.
+They are text files. No API key, and nothing sent anywhere. Only `video-editor` comes with a small script, which cuts the video on your own computer.
 
 ## See what comes back
 
@@ -76,7 +76,6 @@ The idea, typed as it came: *"I take a photo of my handwritten supplier list, gi
 |---|---|---|
 | [start-here](skills/start-here) | One clear brief and the right format for your idea | "I have an idea and don't know what to make" |
 | [brand-voice](skills/brand-voice) | A `brand-voice.md` built from texts you wrote | "Learn how I write from these emails" |
-| [prompt-builder](skills/prompt-builder) | A strong prompt with the RICEQ method | "This prompt gives me generic answers" |
 
 ### Write
 
@@ -88,39 +87,39 @@ The idea, typed as it came: *"I take a photo of my handwritten supplier list, gi
 | [caption-writer](skills/caption-writer) | A caption that is useful on its own | "Write the caption" |
 | [linkedin-post](skills/linkedin-post) | A post from something that really happened | "Turn this into a LinkedIn post" |
 | [newsletter-writer](skills/newsletter-writer) | 3 subjects, 3 previews, a short body | "Email my list about this article" |
-| [blog-article](skills/blog-article) | An article someone can follow step by step | "Write a guide from these notes" |
+| [blog-article](skills/blog-article) | An article someone can follow, with the SEO done | "Write a guide from these notes" |
 | [youtube-script](skills/youtube-script) | An outline before the shoot, packaging after the edit | "Plan a YouTube video about..." |
 
-### Improve
+### Edit and check
 
 | Skill | What you get | Try saying |
 |---|---|---|
+| [video-editor](skills/video-editor) | Raw footage cut, captioned and ready, or an exact plan for CapCut | "Edit this video into a reel" |
 | [human-writing](skills/human-writing) | The same text without the AI patterns | "This sounds like AI" |
 | [content-qa](skills/content-qa) | A grade from A to F with evidence | "Is this ready to publish?" |
-| [blog-seo](skills/blog-seo) | Title, description, headings, passages AI can quote | "Do the SEO for this article" |
 
 ### Get more out of it
 
 | Skill | What you get | Try saying |
 |---|---|---|
-| [content-chain](skills/content-chain) | One piece rebuilt for 3 or 4 channels | "What else can I make from this?" |
-| [post-scout](skills/post-scout) | Why a post worked and how to make your own version | "Why did this go viral?" |
+| [repurpose](skills/repurpose) | One finished piece turned into 3 or 4 others: a video into a carousel, an article, a post | "What else can I make from this?" |
+| [post-breakdown](skills/post-breakdown) | Why someone else's post did well, and your own version of it | "Why did this go viral?" |
 
 ## Install
 
 ### Claude, web or desktop
 
-1. Turn on code execution in **Settings > Capabilities**. Claude asks for it before it can open any skill, even one like these with only text.
+1. Turn on code execution in **Settings > Capabilities**. Claude asks for it before it can open any skill, even one with only text.
 2. Download the ZIP of the skill you want from the [latest release](https://github.com/ankaravanas/content-os-skills/releases/latest).
 3. Open [claude.ai/plugins](https://claude.ai/plugins), choose **Add**, then **Upload plugin**, and pick the ZIP. If your sidebar shows **Customize**, use **Skills > + > Create skill > Upload a skill**.
 
-Want them all? `all-skills.zip` holds the 16 ZIPs. Open it and upload the ones you need, one at a time. If Safari unpacks a download into a folder, right-click the folder and choose **Compress**.
+Want them all? `all-skills.zip` holds the 15 ZIPs. Open it and upload the ones you need, one at a time. If Safari unpacks a download into a folder, right-click the folder and choose **Compress**.
 
 [Claude's own guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current steps.
 
 ### Claude Code
 
-All 16 at once:
+All 15 at once:
 
 ```
 /plugin marketplace add ankaravanas/content-os-skills
@@ -139,9 +138,11 @@ Open the skill's `SKILL.md`, copy it, and paste it at the start of the chat. If 
 
 ## From idea to finished post
 
-<img src="assets/steps.png" alt="Six steps: start-here, hook-writer, a format skill, human-writing, content-qa, content-chain." width="100%">
+<img src="assets/steps.png" alt="Seven steps: start-here, hook-writer, a format skill, video-editor, human-writing, content-qa, repurpose." width="100%">
 
 Run `brand-voice` once at the beginning. The writing skills look for the file it makes. Each skill also works alone.
+
+To get a finished video file from `video-editor`, use it in Claude Code with [ffmpeg](https://ffmpeg.org) and Python with Pillow installed. Anywhere else it gives you the edit plan.
 
 ## Make them yours
 

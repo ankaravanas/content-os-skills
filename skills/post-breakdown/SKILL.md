@@ -1,13 +1,13 @@
 ---
-name: post-scout
+name: post-breakdown
 description: Studies a post, reel or carousel from another creator and explains why it worked, whether it fits you, what to keep and what must change so the result is your own. Use when someone shares a link, screenshot or transcript and asks why it went viral, wants to do something similar, or wants to analyse a competitor or a creator.
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Post scout
+# Post breakdown
 
 Learn the mechanism and leave the content with the person who made it.
 
