@@ -9,7 +9,7 @@ Use these when the result can be on screen from the first second.
 ### 1. Result first
 **Shape:** This [result] came from [poor input]. [One detail they do not expect.]
 **On screen:** [Input] to [result] with [tool]
-- A handwritten menu became this price list. I took one photo and wrote 2 lines in ChatGPT. | *Photo to price list with ChatGPT*
+- A handwritten menu became this price list. I took one photo and wrote 2 lines in ChatGPT. | *Reprint your menu with ChatGPT*
 - 14 invoices went in and this table came out. I dropped them in one chat and asked for totals by supplier. | *A pile of PDFs, sorted by Claude*
 
 **Ruined by:** a result that shows up at second 20.
@@ -17,7 +17,7 @@ Use these when the result can be on screen from the first second.
 ### 2. Small in, big out
 **Shape:** [Small, exact input]. [Large, exact output].
 **On screen:** [Output] from [input]
-- 3 lines of notes. A 2-page proposal, with my own prices in it. | *Notes into a proposal with ChatGPT*
+- 3 lines of notes. A 2-page proposal, with my own prices in it. | *Your next offer, drafted by ChatGPT*
 - One product photo in, 4 seasonal posters out. All I typed was the name of each season. | *4 posters from 1 photo (Gemini)*
 
 **Ruined by:** a small input that hides hours of work. Say those too.
@@ -149,7 +149,7 @@ Use these for news, stories and opinions.
 ### 17. It just happened
 **Shape:** [When], [who] [did one exact thing]. [What changed after.]
 **On screen:** [The event, in a few words]
-- Last Tuesday a customer corrected my menu. He was right, and now I write prices differently. | *How I write prices now*
+- Last Tuesday a customer corrected my menu. He was right, and now I write prices differently. | *1 comment fixed our price page*
 - This morning my supplier changed 12 prices. By lunch my menu had the new ones. | *New costs, new menu, same day*
 
 **Ruined by:** old news, or news that changes nothing for the viewer. Check that it is out before you say "now".
@@ -158,14 +158,14 @@ Use these for news, stories and opinions.
 **Shape:** [Job] used to [take or need something]. Now [what is left to do].
 **On screen:** [Job] with [tool]
 - Subtitles used to take me a whole evening. Now I correct 4 or 5 words and they're done. | *AI captions, a few words to fix*
-- A new poster used to start with a photo shoot. Now I test 3 ideas from one phone picture and book the shoot for the winner. | *Test 3 posters before the shoot*
+- A new poster used to start with a photo shoot. Now I test 3 ideas from one phone picture and book the shoot for the winner. | *Pick the winner, then pay for it*
 
 **Ruined by:** "everything is faster now". One job, one difference.
 
 ### 19. The end of
 **Shape:** The [exact thing] is over. [What took its place here.]
 **On screen:** [Old thing], now [new thing]
-- The 40-page brand manual is over in our office. People ask a chat and get the right logo file. | *Brand manual, now a chat*
+- The 40-page brand manual is over in our office. People ask a chat and get the right logo file. | *Right logo in 1 question*
 - Job ads from a blank page are over here. I give Claude the last one that worked and the 3 things that changed. | *Hiring again? Start with Claude*
 
 **Ruined by:** ending a whole industry. Pick something small enough to be true.
@@ -173,7 +173,7 @@ Use these for news, stories and opinions.
 ### 20. Someone's reaction
 **Shape:** I showed [result] to [real person]. [What they said or did.]
 **On screen:** [Result], tested on [person]
-- My accountant opened this file and asked who made it. ChatGPT did, from a box of receipts. | *Receipts my accountant liked*
+- My accountant opened this file and asked who made it. ChatGPT did, from a box of receipts. | *Tax papers, sorted by AI*
 - I showed the new menu to our oldest waiter. He crossed out 2 words, and he was right. | *Menu test: ask the waiter*
 
 **Ruined by:** a reaction that never happened.
@@ -194,7 +194,7 @@ Use these when your last few pieces all opened with a normal sentence. Here the 
 **Shape:** [X] or [Y] for [one job]? [How you tested it.]
 **On screen:** [X] vs [Y]: [the test]
 - ChatGPT or Claude for a messy spreadsheet? I hid one mistake in it, and only one of them found it. | *ChatGPT vs Claude: 1 hidden mistake*
-- Phone or photographer for a restaurant menu? I shot the same dish both ways and asked 10 guests. | *Same dish, 2 photos, 10 guests*
+- Phone or photographer for a restaurant menu? I shot the same dish both ways and asked 10 guests. | *iPhone vs pro: guests decide*
 
 **Ruined by:** "it depends". Name a winner for that one job.
 

@@ -33,8 +33,8 @@ The idea, typed as it came: *"I take a photo of my handwritten supplier list, gi
 | | Spoken | On screen |
 |---|---|---|
 | ⭐ | This scribble is now a clean Excel table. I didn't type a single row. | Scribble in, Excel out |
-| | If only you can read your supplier list, try this before your next order. | Only you can read your list? |
-| | Still typing your handwritten supplier list into Excel? Take a photo instead. | Stop typing your supplier list |
+| | If only you can read your supplier list, try this before your next order. | Can anyone else read your handwriting? |
+| | Still typing your handwritten supplier list into Excel? Take a photo instead. | Paper to Excel with ChatGPT |
 
 #### Script
 
