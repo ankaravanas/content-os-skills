@@ -22,7 +22,7 @@ Do this before you ask for footage. Skip it when you cannot run commands, or whe
 2. **It says READY:** go to step 1 and do not mention the setup.
 3. **It says NOT READY:** stop here. Explain in plain words, ask once if you may install, and wait for the answer:
    - **ffmpeg** cuts and joins the video. **Pillow** draws the captions. **Whisper** listens and writes what is said, with the time of every word.
-   - It downloads under 1 GB, once, and takes a few minutes. After that, everything runs on their computer and the video is not uploaded by these tools.
+   - It downloads under 1 GB, once, takes a few minutes and needs 2 GB free. These tools run on their computer and do not upload the video. You do read the transcript and some still frames, so say that too.
    - It goes in one folder, `.content-os-skills` in their home folder. Nothing else on the computer changes, and deleting the folder removes it.
    Ask even if you find similar tools on the computer. The scripts are tested with this set, so do not rewrite them around another one.
 4. After a yes, run `python3 scripts/setup.py --install`. It finishes with a small test edit. Tell them "Ready" and ask for the footage.

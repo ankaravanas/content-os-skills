@@ -39,16 +39,16 @@ No such thing in the material? Say so and ask one question. A clever line over n
 | The piece is | Look first at |
 |---|---|
 | A method or how-to | It has a name, If you want, Still doing it, Do it with this |
-| About one tool | Result first, The best one for, Small in and big out |
-| A visual result | Result first, What you just saw, Side by side, Hold that number |
+| About one tool | Result first, The best one for, "Small in, big out" |
+| A visual result | Result first, From this to that, What you just saw, Side by side, Hold that number |
 | A comparison | One against the other, Side by side, Two voices |
 | A list | A number of things, Names in a row |
-| A personal story | I stopped and I started, Someone's reaction, It just happened |
+| A personal story | "I stopped, I started", Someone's reaction, It just happened |
 | An opinion | Stop, I bet, The end of |
 | News | It just happened, It used to, The end of |
 | About money or sales | What it costs you, If you want, Someone's reaction |
 
-Take 3 from different groups. At least one should be a template you would not have thought of first.
+Take 3 different ones, from at least 2 groups. At least one should be a template you would not have thought of first.
 
 ## Step 4. Write each one in full
 
@@ -58,7 +58,7 @@ For video, every option has 3 parts:
 - **On screen:** up to 10 words, ideally 6 to 8, on 2 lines. Same topic, other words.
 - **First shot:** what we see in second 0. Something that moves, or the result itself.
 
-For on-screen text, 3 things pull people in: a verb that tells them what to do, the name of the tool, and a real time. Put all 3 in one of your 3 options: "Send your accountant a finished Excel with ChatGPT in 15 minutes". Add "free" when it is.
+For on-screen text, 3 things pull people in: a verb that tells them what to do, the name of the tool, and a real time. When the time is real, put all 3 in one of your options: "Send your accountant an Excel with ChatGPT in 15 minutes". Add "free" when it is.
 
 For carousels, posts and emails give the first line and the line after it.
 

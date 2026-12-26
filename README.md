@@ -17,7 +17,7 @@
 
 You ask in your own words. The skill brings the method: which questions to ask, how to open, what to show, what to cut and how to check it.
 
-They are text files. No API key, and nothing sent anywhere. Only `video-editor` comes with scripts, which cut the video on your own computer.
+They are text files, with no API key. Only `video-editor` comes with scripts, and they cut the video on your own computer. Your AI app reads what you give it, as always.
 
 ## See what comes back
 
@@ -152,7 +152,7 @@ In Claude Code it makes the finished video file. The first time, it checks your 
 | [Pillow](https://python-pillow.github.io) | Draws the captions and the hook text |
 | [Whisper](https://github.com/SYSTRAN/faster-whisper) | Writes what you say, with the time of every word |
 
-You only need [Python 3.10 or newer](https://www.python.org/downloads/). The rest is under 1 GB, takes a few minutes once, and goes in one folder, `.content-os-skills` in your home folder. Delete it and everything is gone.
+You only need [Python 3.10 or newer](https://www.python.org/downloads/). The rest is under 1 GB to download, takes a few minutes once, needs 2 GB free, and goes in one folder, `.content-os-skills` in your home folder. Delete it and everything is gone.
 
 Anywhere else, the skill gives you an exact edit plan to follow in CapCut or your own editor.
 

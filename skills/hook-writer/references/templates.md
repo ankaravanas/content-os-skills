@@ -10,7 +10,7 @@ Use these when the result can be on screen from the first second.
 **Shape:** This [result] came from [poor input]. [One detail they do not expect.]
 **On screen:** [Input] to [result] with [tool]
 - A handwritten menu became this price list. I took one photo and wrote 2 lines in ChatGPT. | *Photo to price list with ChatGPT*
-- This one table came out of 14 invoices. I dropped the PDFs in one chat and asked for totals by supplier. | *14 invoices, 1 table with Claude*
+- 14 invoices went in and this table came out. I dropped them in one chat and asked for totals by supplier. | *A pile of PDFs, sorted by Claude*
 
 **Ruined by:** a result that shows up at second 20.
 
@@ -53,39 +53,39 @@ Use these for methods, tools and steps.
 ### 6. It has a name
 **Shape:** [Get what you want] with the [name] method. [The first thing it asks of you.]
 **On screen:** [What they get]: the [name] method
-- Get a straight answer out of AI with the 1-question method. You let it ask you before it writes anything. | *Better answers: the 1-question method*
-- I plan a week of posts with the fridge method. You only cook with what's already in there. | *A week of posts: the fridge method*
+- Get straight answers from AI with the 1-question method. You let it ask you before it writes anything. | *Make ChatGPT ask you first*
+- I plan a week of posts with the fridge method. You only cook with what's in there: photos, emails, customer questions. | *Never out of ideas: the fridge method*
 
 **Ruined by:** a name that needs its own explanation. Keep the same name every time you teach it.
 
 ### 7. Do it with this
 **Shape:** [Verb] [thing] into [result] with this [prompt, setting, question].
 **On screen:** [Thing] to [result] ([tool])
-- Turn a voice note into a to-do list with this prompt. It's 2 lines, and the second one does the work. | *Voice note to to-do list (ChatGPT)*
-- Check any contract with this one question. Which dates cost me money if I miss them? | *Find the dates that cost you (Claude)*
+- Turn a voice note into a to-do list with this prompt. It's 2 lines, and the second one does the work. | *Say it once, get your tasks (ChatGPT)*
+- Find the costly dates in a contract with this question. Which ones cost me money if I miss them? | *Before you sign, ask Claude this*
 
 **Ruined by:** keeping "this" hidden. It is on screen within 2 seconds.
 
 ### 8. The best one for
 **Shape:** The best [free] tool for [one job] is [tool]. [The reason, which we will see.]
 **On screen:** [Tool] for [job]
-- The best tool for messy notes is Claude. Paste a page of them and it asks what you meant before it writes. | *Claude sorts out a page of scribbles*
-- The best free tool for planning a renovation is Gemini. Give it a photo of the room and say what has to stay. | *See the renovation first, free*
+- The best tool for messy notes is Claude. Paste a page, tell it to ask what you meant, and only then let it write. | *Claude sorts out a page of scribbles*
+- For planning a renovation, the best free tool is Gemini. Give it a photo of the room and say what has to stay. | *See the renovation first, free*
 
 **Ruined by:** "best" with no test behind it.
 
 ### 9. A number of things
 **Shape:** [N] [things] for [exact result]. [A reason to wait for one of them.]
 **On screen:** [N] [things] for [who or what]
-- 3 questions I ask before I send any proposal. The second one saved me from a job I'd have regretted. | *Check these before you quote a price*
-- Claude does 4 jobs for a small hotel, from the welcome email to the review replies. Guests notice the third. | *4 hotel jobs for Claude*
+- Before I send a proposal, I ask 3 questions. The second one saved me from a job I'd have regretted. | *Check these before you quote a price*
+- Claude does 4 jobs for a small hotel, from the welcome email to the review replies. Guests notice the third. | *Claude at your front desk*
 
 **Ruined by:** "5 tips for". The number needs a thing, a person and a result.
 
 ### 10. If you want
 **Shape:** If you [trade, wish or situation], [one step]. [What they get.]
 **On screen:** [The wish] or [a question from that trade]
-- If you leave every meeting with a page of notes, do this before you close the laptop. You'll have your tasks before the next call starts. | *Meeting notes into tasks*
+- If you leave meetings with a page of notes, photograph it and ask ChatGPT for the tasks. You'll have them before the next call starts. | *Your to-do list, from a scribble*
 - If you run a pilates studio, look at who didn't show up. Sort last month's bookings by hour and one class stands out. | *Which class do people skip?*
 
 **Ruined by:** a group so wide that nobody feels called.
@@ -98,7 +98,7 @@ Use these when the viewer does something today that you can improve.
 **Shape:** Still [old habit, with a detail they recognise]? [What to do now.]
 **On screen:** [The new way]
 - Still scrolling up in the chat to find the prompt that worked? Save it once and it's there every time. | *Your best prompts, one click away*
-- Still typing receipts into Excel for your accountant? Photograph them together and ask for a table. | *Receipts to Excel with ChatGPT*
+- Still typing receipts into Excel for your accountant? Photograph them together and ask for a table. | *Photo in, expense table out (ChatGPT)*
 
 **Ruined by:** pain in general. It has to be something they did this week.
 
@@ -129,8 +129,8 @@ Use these when the viewer does something today that you can improve.
 ### 15. Hold that number
 **Shape:** What would you [pay, guess, expect] for [thing on screen]? Hold that number.
 **On screen:** Guess the [cost, time, budget]
-- What would you pay for this product video? Hold that number until you see what I filmed it with. | *Guess the budget of this video*
-- How many hours go into your monthly report? Keep the number, because I timed mine. | *Monthly report with ChatGPT, on the clock*
+- This product video, what would you pay for it? Hold that number until you see what I filmed it with. | *Guess the budget of this video*
+- Your monthly report takes how many hours? Hold that number, because I timed mine. | *ChatGPT writes it, on the clock*
 
 **Ruined by:** a reveal that lands near their guess, or never comes.
 
@@ -138,7 +138,7 @@ Use these when the viewer does something today that you can improve.
 **Shape:** Do you know what [small daily thing] costs you? [How to count it now.]
 **On screen:** [The thing]: do the maths
 - Do you know what a missed call costs your clinic? Count yesterday's and multiply by one appointment. | *Missed calls: do the maths*
-- How long does a new client wait for your first reply? Open the last 5 and look at the times. | *Check your last 5 first replies*
+- How fast do you answer new clients? Open the last 5 emails and look at the times. | *First reply: do the maths*
 
 **Ruined by:** a scary figure you made up. Let them count their own.
 
@@ -149,15 +149,15 @@ Use these for news, stories and opinions.
 ### 17. It just happened
 **Shape:** [When], [who] [did one exact thing]. [What changed after.]
 **On screen:** [The event, in a few words]
-- Last Tuesday a customer corrected my menu. He was right, and now I write prices differently. | *A customer fixed my menu*
-- Your calendar can now read your inbox. So the meeting someone asked for by email is already waiting for your yes. | *Meetings from email, waiting for your yes*
+- Last Tuesday a customer corrected my menu. He was right, and now I write prices differently. | *How I write prices now*
+- This morning my supplier changed 12 prices. By lunch my menu had the new ones. | *New costs, new menu, same day*
 
 **Ruined by:** old news, or news that changes nothing for the viewer. Check that it is out before you say "now".
 
 ### 18. It used to
 **Shape:** [Job] used to [take or need something]. Now [what is left to do].
 **On screen:** [Job] with [tool]
-- Subtitles used to take me a whole evening. Now I correct 4 or 5 words and they're done. | *Subtitles with AI, evening free*
+- Subtitles used to take me a whole evening. Now I correct 4 or 5 words and they're done. | *AI captions, a few words to fix*
 - A new poster used to start with a photo shoot. Now I test 3 ideas from one phone picture and book the shoot for the winner. | *Test 3 posters before the shoot*
 
 **Ruined by:** "everything is faster now". One job, one difference.
@@ -166,7 +166,7 @@ Use these for news, stories and opinions.
 **Shape:** The [exact thing] is over. [What took its place here.]
 **On screen:** [Old thing], now [new thing]
 - The 40-page brand manual is over in our office. People ask a chat and get the right logo file. | *Brand manual, now a chat*
-- No more blank page for job ads. Give Claude the last one you liked and the 3 things that changed. | *Write the job ad with Claude*
+- Job ads from a blank page are over here. I give Claude the last one that worked and the 3 things that changed. | *Hiring again? Start with Claude*
 
 **Ruined by:** ending a whole industry. Pick something small enough to be true.
 
@@ -180,7 +180,7 @@ Use these for news, stories and opinions.
 
 ## Group E. Break the rhythm
 
-Use these when your last few pieces all opened with a normal sentence.
+Use these when your last few pieces all opened with a normal sentence. Here the on-screen text gives the topic from the first frame.
 
 ### 21. Names in a row
 **Shape:** [6 or more names, no verb]. [What connects them.]
@@ -201,7 +201,7 @@ Use these when your last few pieces all opened with a normal sentence.
 ### 23. Two voices
 **Shape:** "[What the viewer would say]" "[An answer they do not expect.]"
 **On screen:** [Person A] vs [person B]
-- "I need 2 hours to prepare for this call." "I've read their site, their reviews and their last 3 posts, and I still have time for a coffee." | *Call prep: without AI vs with AI*
-- "Who has the latest version of the file?" "Nobody asks that here anymore." | *Your team chat vs ours*
+- "I need 2 hours to prepare for this call." "I've read their site and their last 3 posts. I still have time for a coffee." | *Call prep: without AI vs with AI*
+- "Who has the latest file?" "Nobody asks that here anymore." | *Your team chat vs ours*
 
 **Ruined by:** using the best line first. Open with the pair that sets up the scene and keep the strongest answer for the middle.

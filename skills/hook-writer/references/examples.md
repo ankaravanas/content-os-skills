@@ -10,7 +10,7 @@ The viewer wants to go home when the last patient does, and today they stay to w
 |---|---|---|---|---|
 | ⭐ | Still writing patient reports after the last appointment? I say mine into my phone on the way to the next room. | Reports with ChatGPT, before you lock up | Walking down the corridor, phone at your mouth | Still doing it |
 | | This report started as a 40-second voice note. I changed one word before I sent it. | Voice note to patient report (ChatGPT) | The finished report, then the sound wave | Result first |
-| | I stopped typing reports in the evening. I started talking for 40 seconds after each visit. | Talk for 40 seconds, report done | You switching off the clinic lights | I stopped, I started |
+| | I stopped typing reports in the evening. I started talking to my phone between patients. | Talk 40 seconds, send the report (ChatGPT) | You switching off the clinic lights | I stopped, I started |
 
 ⭐ because every physiotherapist knows that hour. Stress "after". Pause before "I say mine".
 

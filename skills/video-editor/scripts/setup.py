@@ -71,9 +71,10 @@ def install():
     if shutil.disk_usage(HOME).free < SPACE_GB * 1e9:
         sys.exit(f"Less than {SPACE_GB} GB free. Make some room first.")
     READY.unlink(missing_ok=True)
+    os.environ["HF_HOME"] = str(HOME / "cache")  # keeps every download inside the folder
     step("Making a private folder", [sys.executable, "-m", "venv", "--clear", TOOLS])
     step("Downloading ffmpeg, Pillow and Whisper (a few minutes)",
-         [PYTHON, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--only-binary", ":all:", *PACKAGES])
+         [PYTHON, "-m", "pip", "install", "--quiet", "--no-cache-dir", "--disable-pip-version-check", "--only-binary", ":all:", *PACKAGES])
     step("Downloading the speech model", [PYTHON, "-c",
          "import sys; from faster_whisper import WhisperModel as W; "
          "W(sys.argv[1], device='cpu', compute_type='int8', download_root=sys.argv[2])", MODEL, MODELS])
