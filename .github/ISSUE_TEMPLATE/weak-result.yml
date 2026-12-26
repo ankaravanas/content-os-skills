@@ -1,0 +1,22 @@
+name: A skill gave a weak result
+description: Tell us what you asked and what came back
+labels: ["improvement"]
+body:
+  - type: input
+    id: skill
+    attributes: { label: Which skill?, placeholder: hook-writer }
+    validations: { required: true }
+  - type: input
+    id: app
+    attributes: { label: Where did you use it?, placeholder: "Claude, Claude Code, ChatGPT" }
+  - type: textarea
+    id: asked
+    attributes: { label: What did you ask?, description: Remove names and private data. }
+    validations: { required: true }
+  - type: textarea
+    id: got
+    attributes: { label: What came back? }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What did you expect? }

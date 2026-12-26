@@ -1,0 +1,11 @@
+{
+  "name": "content-os",
+  "displayName": "Content OS",
+  "version": "1.0.0",
+  "description": "16 skills that take content from idea to finished piece: hooks, reel scripts, carousels, LinkedIn, newsletters, articles, YouTube, review and repurposing.",
+  "author": { "name": "Andreas Karavanas", "url": "https://andreaskaravanas.gr" },
+  "homepage": "https://github.com/ankaravanas/content-os-skills",
+  "repository": "https://github.com/ankaravanas/content-os-skills",
+  "license": "MIT",
+  "keywords": ["content", "social-media", "copywriting", "hooks", "reels", "carousel", "linkedin", "newsletter", "seo", "youtube"]
+}

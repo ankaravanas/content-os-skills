@@ -1,0 +1,12 @@
+{
+  "name": "content-os-skills",
+  "description": "Content skills for Claude, from idea to finished piece.",
+  "owner": { "name": "Andreas Karavanas", "url": "https://andreaskaravanas.gr" },
+  "plugins": [
+    {
+      "name": "content-os",
+      "source": "./",
+      "description": "Hooks, reel scripts, carousels, LinkedIn, newsletters, articles, YouTube, review and repurposing."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+name: Suggest a skill
+description: A content job you do often and would like a skill for
+labels: ["new skill"]
+body:
+  - type: textarea
+    id: job
+    attributes: { label: What is the job?, description: What do you start with and what do you need at the end? }
+    validations: { required: true }
+  - type: textarea
+    id: today
+    attributes: { label: How do you do it today? }
