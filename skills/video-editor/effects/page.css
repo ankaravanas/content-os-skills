@@ -1,0 +1,16 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Tight"; font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
+.scene, .fill { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.row { display: flex; align-items: center; }
+.mid { display: flex; align-items: center; justify-content: center; }
+.heavy { font-weight: 900; letter-spacing: -.035em; line-height: 1; }
+.card { position: absolute; background: #fff; border-radius: 42px; box-shadow: 0 24px 60px rgba(10, 12, 20, .28); }
+.pill { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 999px; box-shadow: 0 14px 36px rgba(10, 12, 20, .24); font-weight: 900; white-space: nowrap; }
+.dot { flex: none; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; }
+.soft { color: #6b6a70; }
+.fit { white-space: nowrap; }
+.giant { font-weight: 900; letter-spacing: -.055em; line-height: .9; white-space: nowrap; text-align: center; color: var(--accent); -webkit-text-stroke: .055em #fff; paint-order: stroke fill; filter: drop-shadow(0 12px 0 rgba(0, 0, 0, .16)); }
+svg.icon { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
+img { display: block; object-fit: contain; }

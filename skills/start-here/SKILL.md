@@ -4,7 +4,7 @@ description: Front door of the Content OS skills. Use when someone wants to crea
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Start here
@@ -34,7 +34,7 @@ If the person says "you choose", choose, say why in one line and carry on.
 | The idea is mostly | Start with | Skill |
 |---|---|---|
 | Something you can show working in under 80 seconds | Reel or TikTok | `reel-script` |
-| Steps, a list or a before and after people will save | Carousel | `carousel-writer` |
+| Steps, a list or a before and after people will save | Carousel | `carousel-maker` |
 | An opinion or a lesson from work | LinkedIn post | `linkedin-post` |
 | A question people type into search | Article | `blog-article` |
 | A process that needs a screen and 5 minutes or more | YouTube video | `youtube-script` |

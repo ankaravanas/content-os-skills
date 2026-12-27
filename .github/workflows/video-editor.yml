@@ -2,9 +2,9 @@ name: Video editor setup
 
 on:
   push:
-    paths: ["skills/video-editor/scripts/**", ".github/workflows/video-editor.yml"]
+    paths: ["skills/video-editor/scripts/**", "skills/video-editor/effects/**", ".github/workflows/video-editor.yml"]
   pull_request:
-    paths: ["skills/video-editor/scripts/**"]
+    paths: ["skills/video-editor/scripts/**", "skills/video-editor/effects/**"]
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
@@ -31,4 +31,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python skills/video-editor/scripts/setup.py
       - run: python skills/video-editor/scripts/setup.py --install
+      - run: python skills/video-editor/scripts/setup.py --effects
       - run: python skills/video-editor/scripts/setup.py

@@ -1,11 +1,11 @@
 ---
 name: video-editor
-description: Edits talking-head footage into a finished vertical video for Reels, TikTok or Shorts, by choosing the takes, cutting pauses and repetition, and adding captions, on-screen hook and inserts. Sets up the tools it needs the first time, then makes the video file, or writes an exact edit plan to follow in CapCut or another editor. Use when someone has raw video or a transcript and asks to edit, cut, trim, add captions or B-roll, or wants an edit plan.
+description: Edits talking-head footage into a finished vertical video for Reels, TikTok or Shorts, by choosing the takes, cutting pauses and repetition, and adding captions that light up word by word, an on-screen hook and 17 animated effects, such as chats, counters, checklists, the person cut out of the room or inside a phone. Sets up the tools it needs the first time, then makes the video file, or writes an exact edit plan to follow in CapCut or another editor. Use when someone has raw video or a transcript and asks to edit, cut, trim, add captions, effects or B-roll, or wants an edit plan.
 license: MIT
 compatibility: The edit plan works anywhere. Making the video file needs an app that can run commands on your computer, such as Claude Code, with Python 3.10 or newer. The skill installs the rest.
 metadata:
   author: Andreas Karavanas
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Video editor
@@ -19,13 +19,14 @@ If there is a script, it is the plan. What the person said on camera wins over w
 Do this before you ask for footage. Skip it when you cannot run commands, or when they only want an edit plan.
 
 1. Run `python3 scripts/setup.py` from this skill's folder. On Windows the command may be `python` or `py`. It only looks and changes nothing.
-2. **It says READY:** go to step 1 and do not mention the setup.
+2. **It says READY:** go to step 1 and do not mention the setup. If it adds "without the animated effects", offer them once, with the sizes below.
 3. **It says NOT READY:** stop here. Explain in plain words, ask once if you may install, and wait for the answer:
    - **ffmpeg** cuts and joins the video. **Pillow** draws the captions. **Whisper** listens and writes what is said, with the time of every word.
    - It downloads under 1 GB, once, takes a few minutes and needs 2 GB free. These tools run on their computer and do not upload the video. You do read the transcript and some still frames, so say that too.
    - It goes in one folder, `.content-os-skills` in their home folder. Nothing else on the computer changes, and deleting the folder removes it.
+   - **Animated effects, their choice:** HyperFrames and its own small browser draw them, and a small model cuts the person out of the room. About 500 MB more on the disk, in the same folder. Recommend them, because they make the biggest difference. Without them the video still gets captions and simple graphics.
    Ask even if you find similar tools on the computer. The scripts are tested with this set, so do not rewrite them around another one.
-4. After a yes, run `python3 scripts/setup.py --install`. It finishes with a small test edit. Tell them "Ready" and ask for the footage.
+4. After a yes, run `python3 scripts/setup.py --effects` for everything, or `--install` without the effects. It finishes with a small test edit. Tell them "Ready" and ask for the footage.
 5. **No, or it fails:** say in one sentence what stopped it, and carry on with the edit plan. If Python is missing or old, send them to python.org/downloads and offer to continue after.
 
 ## Step 1. See what you have
@@ -67,14 +68,21 @@ Go sentence by sentence:
 | The hook | Face with on-screen text, or the result in the top half |
 | Names an app or site | The real screen |
 | A step | Screen recording of that step |
-| Compares 2 things | Both, one above the other |
+| Counts or lists things | `checklist`, each line on its word |
+| Says a number that matters | `number`, counting up |
+| Compares 2 things | `versus` |
+| A customer, a message, an order | `chat` or `notifications` |
+| The big moment | `cutout`, `backdrop`, `phone` or one giant `word` |
 | An opinion or something personal | Only the face |
-| The request at the end | The word to comment, large |
+| The request at the end | `comment`, typing the word |
 
-- Every insert stays 2 to 3 seconds or more. 1 to 3 inserts for each part of the video.
+Read `references/effects.md` for all 17 effects, their fields and where they sit. Without the effects, use the graphics in `references/edit-plan.md`: `steps`, `number`, `compare`, `word`.
+
+- Screens and photos stay 2 to 3 seconds or more. 1 to 3 inserts for each part of the video.
 - It appears on the word that names it, never before.
 - Use their own material first. No stand-in for a screen they could record.
-- Few zooms and effects. 6 to 8 sounds in the whole video are plenty.
+- Effects take the colours of the brand. Ask for 2 colours, or take them from their site. A real screen or photo still comes first.
+- One main effect at a time, about every 3 to 5 seconds, and the face alone in between. 6 to 8 sounds in the whole video are plenty.
 
 ## Step 4. Text on screen
 
@@ -92,9 +100,9 @@ Write `edit.json` as described in `references/edit-plan.md`, then:
 python3 scripts/edit.py edit.json
 ```
 
-It cuts, joins, crops to vertical, adds inserts, hook and captions, sets the volume, and writes the video plus a sheet of frames from every cut and insert.
+It cuts, joins, crops to vertical, draws the effects, adds inserts, hook and captions, sets the volume, and writes the video plus a sheet of frames from every cut and insert.
 
-Look at the sheet. Check that no cut lands on a blink or half-open mouth, that captions stay off the face, and that each insert shows the right thing. Fix `edit.json` and run again.
+Look at the sheet. Check that no cut lands on a blink or half-open mouth, that captions and effects stay off the face, that no piece of the room is left around a cut out person, and that each insert shows the right thing. Fix `edit.json` and run again.
 
 Start with the first 20 seconds if the video is long, and show it before you do the rest.
 

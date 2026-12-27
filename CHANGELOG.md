@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## [1.3.0] - 2026-12-27
+
+- **Renamed:** carousel-writer is now carousel-maker. It writes the slides and designs them too: 3 styles, 7 kinds of slide, 4 sizes, your colours, logo and photos, saved as PNG and as PDF for LinkedIn. Show it carousels you already have, or one you like, and it copies the look and keeps it for the next ones.
+- **video-editor:** 17 animated effects in your colours, each on the word that names it: chats, notifications, counters, checklists, before and after, a giant word behind the head, you cut out of the room, your video inside a phone. They are an optional install, and simple graphics work without them.
+- **video-editor:** new captions, where the word being said lights up, and they move away when an effect needs their place. `closer` lifts a face that sits low in the frame.
+- **linkedin-post:** 14 templates, each with its shape, opening and what ruins it.
+
 ## [1.2.0] - 2026-12-26
 
 - **hook-writer:** 23 templates instead of 8, each with its shape, examples and what ruins it. It now gives the first shot too, a recipe for on-screen text, and versions for carousels, LinkedIn, YouTube and email.

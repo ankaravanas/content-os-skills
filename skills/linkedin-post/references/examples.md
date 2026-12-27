@@ -1,6 +1,6 @@
 # LinkedIn: example
 
-**Structure:** Lesson with a price
+**Template:** 2, the mistake and the rule
 
 ```
 We built a client the report they asked for.
@@ -28,16 +28,6 @@ What question does your team still answer by phone?
 ```
 
 Use a story like this only when it happened to the person posting.
-
-## Openings by structure
-
-| Structure | Opening |
-|---|---|
-| What happened | The client went quiet for 9 days. Then sent one line. |
-| Before and after | Our proposals took 2 days. Now they take a morning. |
-| Unpopular opinion | Most teams should automate less. |
-| How we do it | Every project here starts with 6 questions on one page. |
-| Lesson with a price | We built a client the report they asked for. They opened it twice in 3 months. |
 
 ## Cut on sight
 

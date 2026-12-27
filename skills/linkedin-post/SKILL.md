@@ -4,14 +4,14 @@ description: Writes LinkedIn posts from a real experience, lesson, result or opi
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # LinkedIn post
 
 One idea, from something that really happened, that a colleague would find worth 40 seconds.
 
-For templates and worked examples read `references/examples.md`.
+The 14 templates are in `references/templates.md` and a finished post is in `references/examples.md`. Read both before you write.
 
 ## Step 1. Find the real thing
 
@@ -23,15 +23,9 @@ Read `brand-voice.md` if there is one.
 
 ## Step 2. Choose hook and structure before writing
 
-| Structure | When | Order |
-|---|---|---|
-| **What happened** | A story | The moment, what was at stake, what you did, what it taught you |
-| **Before and after** | A result | How it was, what changed, how it is now, what made the difference |
-| **Unpopular opinion** | A position | The claim, why most think otherwise, your evidence, where you could be wrong |
-| **How we do it** | A process | The problem, the steps, the detail nobody mentions |
-| **Lesson with a price** | A mistake | What went wrong, what it cost, the rule you follow since |
+Choose from `references/templates.md` by what they really have: something that happened, a result, an opinion, something they know how to do, or news. Check "Ruined by" before you settle.
 
-If the opening line is already chosen, use it. Otherwise give 3 opening lines from different structures and recommend one. If they want it fast, choose for them and write.
+If the opening line is already chosen, use it. Otherwise give 3 opening lines from 3 different templates, say which template each one is, and recommend one. If they want it fast, choose for them and write.
 
 ## Step 3. Write
 

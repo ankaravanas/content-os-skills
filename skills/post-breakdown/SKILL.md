@@ -4,7 +4,7 @@ description: Studies a post, reel or carousel from another creator and explains 
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Post breakdown

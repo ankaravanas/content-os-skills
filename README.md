@@ -17,7 +17,7 @@
 
 You ask in your own words. The skill brings the method: which questions to ask, how to open, what to show, what to cut and how to check it.
 
-They are text files, with no API key. Only `video-editor` comes with scripts, and they cut the video on your own computer. Your AI app reads what you give it, as always.
+They are text files, with no API key. Two of them come with scripts that run on your own computer: `carousel-maker` designs the slides and `video-editor` cuts the video. Your AI app reads what you give it, as always.
 
 ## See what comes back
 
@@ -83,18 +83,23 @@ The idea, typed as it came: *"I take a photo of my handwritten supplier list, gi
 |---|---|---|
 | [hook-writer](skills/hook-writer) | 3 opening lines from 3 of the 23 templates, with on-screen text and first shot | "Give me hooks for this video" |
 | [reel-script](skills/reel-script) | Hooks, timed script, shot list | "Write a reel script about..." |
-| [carousel-writer](skills/carousel-writer) | 3 covers and every slide, with what it shows | "Make this a carousel" |
 | [caption-writer](skills/caption-writer) | A caption that is useful on its own | "Write the caption" |
-| [linkedin-post](skills/linkedin-post) | A post from something that really happened | "Turn this into a LinkedIn post" |
+| [linkedin-post](skills/linkedin-post) | A post from something that really happened, on one of 14 templates | "Turn this into a LinkedIn post" |
 | [newsletter-writer](skills/newsletter-writer) | 3 subjects, 3 previews, a short body | "Email my list about this article" |
 | [blog-article](skills/blog-article) | An article someone can follow, with the SEO done | "Write a guide from these notes" |
 | [youtube-script](skills/youtube-script) | An outline before the shoot, packaging after the edit | "Plan a YouTube video about..." |
 
-### Edit and check
+### Design and video
 
 | Skill | What you get | Try saying |
 |---|---|---|
-| [video-editor](skills/video-editor) | Raw footage cut, captioned and ready, or an exact plan for CapCut | "Edit this video into a reel" |
+| [carousel-maker](skills/carousel-maker) | Finished slides as images, with your colours, logo and photos, in 3 styles or in the look of your older posts | "Make a carousel that looks like my last one" |
+| [video-editor](skills/video-editor) | Raw footage turned into a finished reel, with word by word captions and 17 animated effects, or an exact plan for CapCut | "Edit this video into a reel" |
+
+### Check
+
+| Skill | What you get | Try saying |
+|---|---|---|
 | [human-writing](skills/human-writing) | The same text without the AI patterns | "This sounds like AI" |
 | [content-qa](skills/content-qa) | A grade from A to F with evidence | "Is this ready to publish?" |
 
@@ -142,6 +147,24 @@ Open the skill's `SKILL.md`, copy it, and paste it at the start of the chat. If 
 
 Run `brand-voice` once at the beginning. The writing skills look for the file it makes. Each skill also works alone.
 
+### What carousel-maker needs
+
+To make the images it needs an app that runs commands on your computer, such as Claude Code, with Python 3.9 or newer and Chrome, Edge, Brave or Chromium. There is nothing else to install. Anywhere else you get the text of every slide and what it shows.
+
+### What video-editor puts on your video
+
+You talk to the camera. It cuts the pauses and the repeated takes, writes the captions, and adds an effect on the word that needs it, in your colours:
+
+| Under your face | Around you | Your whole screen |
+|---|---|---|
+| A chat that writes itself | You, cut out of the room like a sticker | Your video inside a phone |
+| Notifications that drop in | A new background that opens behind you | A screenshot, with you in a circle |
+| A number that counts up | A giant word behind your head | One huge word, with a jump closer |
+| A checklist that ticks as you speak | Logos that circle around you | |
+| Before and after, with the old way crossed out | | |
+
+There are 17 in total. [See them all](skills/video-editor/references/effects.md). You do not choose them one by one: say "edit this into a reel" and it picks them from what you say. Then ask for changes in your own words.
+
 ### The first time with video-editor
 
 In Claude Code it makes the finished video file. The first time, it checks your computer, tells you what is missing and asks before it installs anything:
@@ -149,10 +172,12 @@ In Claude Code it makes the finished video file. The first time, it checks your 
 | Tool | What it does |
 |---|---|
 | [ffmpeg](https://ffmpeg.org) | Cuts and joins the video |
-| [Pillow](https://python-pillow.github.io) | Draws the captions and the hook text |
+| [Pillow](https://python-pillow.github.io) | Draws the captions, the hook text and the graphics |
 | [Whisper](https://github.com/SYSTRAN/faster-whisper) | Writes what you say, with the time of every word |
+| [HyperFrames](https://github.com/heygen-com/hyperframes), optional | Draws the animated effects, with its own small browser |
+| [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting), optional | Cuts you out of the room |
 
-You only need [Python 3.10 or newer](https://www.python.org/downloads/). The rest is under 1 GB to download, takes a few minutes once, needs 2 GB free, and goes in one folder, `.content-os-skills` in your home folder. Delete it and everything is gone.
+You only need [Python 3.10 or newer](https://www.python.org/downloads/). The rest takes a few minutes once, uses about 1 GB, or 1.5 GB with the effects, needs 2 GB free, and goes in one folder, `.content-os-skills` in your home folder. Delete it and everything is gone. If you skip the effects, you still get the cut, the captions and simple graphics.
 
 Anywhere else, the skill gives you an exact edit plan to follow in CapCut or your own editor.
 

@@ -4,7 +4,7 @@ description: Plans and writes practical articles, how-to guides and case studies
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Blog article

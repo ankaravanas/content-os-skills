@@ -4,7 +4,7 @@ description: Turns one finished piece into a chain of pieces for other channels,
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Repurpose
@@ -53,7 +53,7 @@ Suggest 3 or 4 links. A short chain that gets finished is worth more than a long
 
 ## Step 5. Write
 
-Read `brand-voice.md` if there is one. Offer to write the chain one piece at a time, with the format skill if it is installed: `reel-script`, `carousel-writer`, `linkedin-post`, `newsletter-writer`, `blog-article`, `youtube-script`.
+Read `brand-voice.md` if there is one. Offer to write the chain one piece at a time, with the format skill if it is installed: `reel-script`, `carousel-maker`, `linkedin-post`, `newsletter-writer`, `blog-article`, `youtube-script`.
 
 ## Check before you deliver
 
