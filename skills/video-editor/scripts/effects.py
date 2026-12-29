@@ -197,6 +197,7 @@ def draw(found, frames, brand, base, folder, total, cut, ffmpeg):
             one["box"] = PHONE if one["effect"] == "phone" else CORNER
             data.append(one)
     layers = ["front"] + (["back"] if any(i["effect"] in BEHIND for g in found for i in g["items"]) else [])
+    faces = json.dumps([f'60px "{name}"' for name in FACES])
     text = json.dumps({"effects": data}, ensure_ascii=False).replace("</", "<\\/")
     for layer in layers:
         page = folder / layer
@@ -214,7 +215,7 @@ def draw(found, frames, brand, base, folder, total, cut, ffmpeg):
             + "".join(f'@font-face{{font-family:"{name}";src:url("{name}.ttf")' + (";font-weight:100 900" if name == "clean" else "") + "}" for name in FACES) + f":root{{{colours(brand)}}}"
             + (HERE / "effects" / "page.css").read_text(encoding="utf-8") + '</style></head><body>'
             f'<div id="root" data-composition-id="main" data-start="0" data-duration="{frames / FPS:.6f}" data-fps="{FPS}" data-width="{W}" data-height="{H}"></div>'
-            f'<script src="effects.js"></script><script>Promise.all({json.dumps([f'60px "{name}"' for name in FACES])}.map(f => document.fonts.load(f))).then(() => build({text}, "{layer}"))</script></body></html>', encoding="utf-8")
+            f'<script src="effects.js"></script><script>Promise.all({faces}.map(f => document.fonts.load(f))).then(() => build({text}, "{layer}"))</script></body></html>', encoding="utf-8")
 
     def render(layer):
         target = folder / f"{layer}.mov"
