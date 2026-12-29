@@ -4,7 +4,7 @@ description: Edits or writes text so it reads like a person wrote it, by removin
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Human writing

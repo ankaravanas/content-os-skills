@@ -19,14 +19,54 @@ NEEDS = {  # the fields each effect cannot do without
     "notifications": ["items"], "comment": ["name", "text"], "approve": ["title", "text", "button", "done"],
     "number": ["to", "text"], "tiles": ["items"], "versus": ["before", "after"], "screen": ["image"],
     "behind": ["text"], "cutout": [], "backdrop": ["items"], "orbit": ["items"], "phone": [], "corner": ["image"],
+    "cover": ["text"], "kinetic": ["items"], "split": ["items"], "timeline": [], "storyboard": ["items"],
 }
-MOST = {"checklist": 3, "chat": 5, "notifications": 3, "tiles": 4, "backdrop": 4, "orbit": 6, "phone": 4}
-BEHIND = {"behind", "cutout", "backdrop", "orbit", "phone", "corner"}  # draw something behind the person
-PERSON = {"behind": 0, "orbit": 0, "cutout": 1, "backdrop": 1}  # need the person cut out, 1 = with a white edge
-HIGH = {"title", "behind"}  # leave the usual place of the captions free
-TOP = {"title", "behind", "phone", "corner"}  # drawn where the hook text is
+MOST = {"checklist": 3, "chat": 5, "notifications": 3, "tiles": 4, "backdrop": 4, "orbit": 6, "phone": 4, "kinetic": 6, "split": 3, "storyboard": 6}
+BEHIND = {"behind", "cutout", "backdrop", "orbit", "phone", "corner", "cover", "kinetic", "split"}  # draw something behind the person
+PERSON = {"behind": 0, "orbit": 0, "cover": 0, "kinetic": 0, "cutout": 1, "backdrop": 1}  # need the person cut out, 1 = with a white edge
+HIGH = {"title", "behind", "kinetic"}  # leave the usual place of the captions free
+TOP = {"title", "behind", "phone", "corner", "cover", "kinetic", "split"}  # drawn where the hook text is
 CAPTIONS = 1545  # where captions go while an effect has their place
 PHONE, CORNER = {"x": 216, "y": 285, "scale": .6}, {"x": 640, "y": 1110, "size": 370}
+VIDEOS = {".mp4", ".mov", ".m4v", ".webm"}
+LOOKS = {  # colour changes for the picture, with ffmpeg filters that can be switched on and off
+    "warm": ["colorbalance=rs=.05:bs=-.04:rm=.08:bm=-.07:rh=.04:bh=-.04", "eq=contrast=1.05:saturation=1.12"],
+    "cool": ["colorbalance=rs=-.05:bs=.08:rm=-.07:bm=.09:rh=-.03:bh=.05", "eq=contrast=1.05:saturation=1.02"],
+    "bright": ["eq=brightness=.05:contrast=1.06:gamma=1.1:saturation=1.12"],
+    "contrast": ["eq=contrast=1.22:saturation=1.12:gamma=.96"],
+    "mono": ["hue=s=0", "eq=contrast=1.16"],
+}
+
+
+def look(name, a=None, b=None):
+    during = "" if a is None else f":enable='between(t,{a - .001:.4f},{b - .02:.4f})'"
+    return ",".join(part + during for part in LOOKS[name])
+
+
+def looks(items, whole):
+    """Colour changes over the whole video or a part of it. `wipe` slides the new colour in from the left."""
+    graph, now = ([f"[base]{look(whole)},format=yuv420p[look]"], "look") if whole else ([], "base")
+    for k, item in enumerate(items):
+        a, b = float(item["at"]), float(item["at"]) + float(item["for"])
+        wipe = min(float(item.get("wipe") or 0), b - a)
+        if wipe > 0:
+            edge = f"W*(1-pow(1-clip((T-{a:.4f})/{wipe:.4f},0,1),2))"
+            planes = ":".join(f"c{c}_expr='if(lt(abs(X-{edge}),4*SW),{255 if c == 0 else 128},if(lt(X,{edge}),B,A))'" for c in range(3))
+            graph.append(f"[{now}]split[la{k}][lb{k}];[lb{k}]{look(item['style'], a, a + wipe)},format=yuv420p[lc{k}];"
+                         f"[la{k}][lc{k}]blend={planes}:enable='between(t,{a - .001:.4f},{a + wipe - .02:.4f})'[ld{k}]")
+            now = f"ld{k}"
+        graph.append(f"[{now}]{look(item['style'], a + wipe, b)},format=yuv420p[le{k}]")
+        now = f"le{k}"
+    return graph, now
+
+
+def check_looks(items, whole, total):
+    wrong = [f"unknown look '{name}'. Use one of: {', '.join(LOOKS)}" for name in [whole, *(i.get("style") for i in items)]
+             if name not in LOOKS and not (name is whole and not whole)]
+    return wrong + [f"the look at {i['at']} goes past the end ({total:.2f} seconds)" for i in items if i["at"] < 0 or i["at"] + i["for"] > total + .05]
+
+
+FACES = {"clean": "InterTight", "condensed": "Condensed", "elegant": "Elegant", "hand": "Hand"}  # style: file in fonts/
 
 
 def moments(item):
@@ -56,6 +96,8 @@ def check(effects, base, total):
             for key in ("image", "background"):
                 if holder.get(key) and not (base / holder[key]).exists():
                     wrong.append(f"{where}: cannot find {holder[key]}")
+        if Path(str(item.get("image", ""))).suffix.lower() in VIDEOS:
+            wrong.append(f"{where}: needs a still picture. To play a video there, use an insert with 'file'")
     wrong += [f"title at {a['at']} and {b['effect']} at {b['at']} need the same place" for a in effects for b in effects
               if a["effect"] == "title" and b["effect"] in TOP - {"title"}
               and a["at"] < b["at"] + b["for"] and b["at"] < a["at"] + a["for"]]
@@ -92,15 +134,41 @@ def colours(brand):
             f"--accent-text:{ink if pale else accent}")
 
 
-def draw(found, frames, brand, base, folder, total):
+def strip(source, target, seconds, ffmpeg, rate=15, size=(270, 480), start=0):
+    """A short video as one big picture of its frames, so every render shows exactly the same ones."""
+    from PIL import Image
+    raw = target.with_suffix(".rgb")
+    done = subprocess.run([ffmpeg, "-y", "-v", "error", "-stream_loop", "-1" if not start else "0", "-ss", f"{start:.3f}", "-t", f"{seconds:.3f}", "-i", str(source), "-an",
+                           "-vf", f"fps={rate},scale={size[0]}:{size[1]}:force_original_aspect_ratio=increase,crop={size[0]}:{size[1]},format=rgb24",
+                           "-f", "rawvideo", str(raw)], capture_output=True, text=True)
+    data, one = raw.read_bytes() if raw.exists() else b"", size[0] * size[1] * 3
+    if done.returncode or len(data) < one:
+        raise RuntimeError(f"could not read {Path(source).name}:\n{done.stderr[-500:]}")
+    count = len(data) // one
+    across = min(count, 12)
+    sheet = Image.new("RGB", (across * size[0], -(-count // across) * size[1]))
+    for n in range(count):
+        sheet.paste(Image.frombytes("RGB", size, data[n * one:(n + 1) * one]), (n % across * size[0], n // across * size[1]))
+    sheet.save(target, quality=86)
+    raw.unlink()
+    return {"count": count, "across": across, "down": -(-count // across), "rate": rate}
+
+
+def draw(found, frames, brand, base, folder, total, cut, ffmpeg):
     """Render the layers. Returns {"front": file, "back": file or None}."""
     from PIL import Image
-    data, pictures = [], {}
+    data, pictures, clips = [], {}, {}
 
     def picture(name):
         if name not in pictures:
             pictures[name] = f"p{len(pictures)}{Path(name).suffix.lower()}"
         return pictures[name]
+
+    def clip(name, seconds):
+        """A video inside a card."""
+        if name not in clips:
+            clips[name] = {"src": f"clip{len(clips)}.jpg", **strip(base / name, folder / f"clip{len(clips)}.jpg", min(seconds, 6), ffmpeg)}
+        return clips[name]
 
     for group in found:
         move = group["offset"] / FPS - group["first"] / FPS
@@ -113,9 +181,15 @@ def draw(found, frames, brand, base, folder, total):
             for part in moments(one):
                 if "at" in part:
                     part["at"] = float(part["at"]) + move
+            if one["effect"] in ("timeline", "storyboard"):  # small pictures of this same video
+                many = 8 if one["effect"] == "timeline" else len(one["items"])
+                name = f"clip{len(clips)}.jpg"
+                clips[f"{name} of the video"] = one["frames"] = {"src": name, **strip(cut, folder / name, total, ffmpeg, max(1, many) / total, (162, 288))}
             for holder in [one] + moments(one):
                 for key in ("image", "background"):
-                    if holder.get(key):
+                    if holder.get(key) and Path(holder[key]).suffix.lower() in VIDEOS:
+                        holder["clip"] = clip(holder.pop(key), float(item["for"]))
+                    elif holder.get(key):
                         if key == "image" and holder is one:
                             with Image.open(base / holder[key]) as opened:
                                 one["ratio"] = opened.width / opened.height
@@ -129,15 +203,18 @@ def draw(found, frames, brand, base, folder, total):
         page.mkdir()
         for name, copy in pictures.items():
             shutil.copyfile(base / name, page / copy)
-        shutil.copyfile(HERE / "fonts" / "InterTight.ttf", page / "tight.ttf")
+        for one in clips.values():
+            shutil.copyfile(folder / one["src"], page / one["src"])
+        for name in FACES:
+            shutil.copyfile(HERE / "fonts" / f"{FACES[name]}.ttf", page / f"{name}.ttf")
         shutil.copyfile(setup.NODE / "node_modules/gsap/dist/gsap.min.js", page / "gsap.min.js")
         shutil.copyfile(HERE / "effects" / "effects.js", page / "effects.js")
         (page / "index.html").write_text(
             '<!doctype html><html><head><meta charset="utf-8"><script src="gsap.min.js"></script><style>'
-            '@font-face{font-family:"Tight";src:url("tight.ttf");font-weight:100 900}' + f":root{{{colours(brand)}}}"
+            + "".join(f'@font-face{{font-family:"{name}";src:url("{name}.ttf")' + (";font-weight:100 900" if name == "clean" else "") + "}" for name in FACES) + f":root{{{colours(brand)}}}"
             + (HERE / "effects" / "page.css").read_text(encoding="utf-8") + '</style></head><body>'
             f'<div id="root" data-composition-id="main" data-start="0" data-duration="{frames / FPS:.6f}" data-fps="{FPS}" data-width="{W}" data-height="{H}"></div>'
-            f'<script src="effects.js"></script><script>document.fonts.load(\'900 60px "Tight"\').then(() => build({text}, "{layer}"))</script></body></html>', encoding="utf-8")
+            f'<script src="effects.js"></script><script>Promise.all({json.dumps([f'60px "{name}"' for name in FACES])}.map(f => document.fonts.load(f))).then(() => build({text}, "{layer}"))</script></body></html>', encoding="utf-8")
 
     def render(layer):
         target = folder / f"{layer}.mov"
@@ -231,7 +308,7 @@ def zoom(effects, face):
             f"crop={W}:{H}:x='(iw-{W})*{face[0]:.3f}':y='(ih-{H})*{face[1]:.3f}'")
 
 
-def layer_on(cut, found, layers, face, folder, ffmpeg, inputs, graph, current, n):
+def layer_on(cut, found, layers, face, folder, ffmpeg, inputs, graph, current, n, total):
     """Add everything to the ffmpeg command. Returns the name of the picture so far and the next free input."""
     def put(source, start, place="0:0", shape="null", size=None, extra=()):
         nonlocal current, n
@@ -259,15 +336,22 @@ def layer_on(cut, found, layers, face, folder, ffmpeg, inputs, graph, current, n
             size = round((a + long) * FPS) - round(a * FPS)
             if item["effect"] in PERSON:
                 put(folder / f"person{g}-{k}.mkv", a, size=size)
+            elif item["effect"] == "split":  # the person goes to the lower half
+                top = min(H // 2, max(0, round(face[1] * H - H * .2)))
+                inputs.extend(["-ss", f"{max(0, round(a * FPS) / FPS - .002):.6f}", "-t", f"{size / FPS:.6f}", "-i", str(cut)])
+                graph.append(f"[{n}:v:0]crop={W}:{H // 2}:0:{top},setpts=N/{FPS}/TB+{a:.6f}/TB[e{n}]")
+                graph.append(f"[{current}][e{n}]overlay=0:{H // 2}:eof_action=pass:enable='between(t,{a - .001:.4f},{a + size / FPS - .02:.4f})'[u{n}]")
+                current, n = f"u{n}", n + 1
             elif item["effect"] in ("phone", "corner"):
                 s = f"(t-{a:.4f})"
+                back = 99 if a + long > total - .1 else long  # at the very end there is nothing to go back to
                 if item["effect"] == "phone":
-                    grow = f"(1-pow(1-clip({s}/0.45,0,1),3))*(1-pow(clip(({s}-{long - .3:.4f})/0.3,0,1),3))"
+                    grow = f"(1-pow(1-clip({s}/0.45,0,1),3))*(1-pow(clip(({s}-{back - .3:.4f})/0.3,0,1),3))"
                     z, x, y = f"(1-{1 - PHONE['scale']:.3f}*{grow})", f"{PHONE['x']}*{grow}", f"{PHONE['y']}*{grow}"
                     mask, crop, wide, high = "round", "null", W, H
                 else:
                     small = CORNER["size"] / W
-                    grow = f"(1-pow(1-clip({s}/0.4,0,1),3))*(1-pow(clip(({s}-{long - .3:.4f})/0.3,0,1),3))"
+                    grow = f"(1-pow(1-clip({s}/0.4,0,1),3))*(1-pow(clip(({s}-{back - .3:.4f})/0.3,0,1),3))"
                     top = min(H - W, max(0, round(face[1] * H - W * .46)))
                     z, x, y = f"(1-{1 - small:.4f}*{grow})", f"{CORNER['x']}*{grow}", f"{top}+({CORNER['y'] - top})*{grow}"
                     mask, crop, wide, high = "circle", f"crop={W}:{W}:0:{top}", W, W

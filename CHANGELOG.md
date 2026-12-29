@@ -2,6 +2,15 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## [1.4.0] - 2026-12-29
+
+- **video-editor:** 5 new effects: a magazine cover with the title behind the head, big words behind you, your videos above and you below, an editor's timeline that cuts the bad parts, and a storyboard.
+- **video-editor:** change the colours of the picture (warm, cool, bright, contrast, black and white) and the font of the captions, for the whole video or for a few words.
+- **video-editor:** your own videos can play inside the effects, for example circling around you.
+- **video-editor:** calm edits by default, no edit plan without a transcript, and an install that asks less. Works in Claude, Claude Code and Codex.
+- **Fixed:** the phone no longer shrinks back at the last moment of the video.
+- **New download:** `content-os-plugin.zip`, 1 file with all 15 skills.
+
 ## [1.3.0] - 2026-12-27
 
 - **Renamed:** carousel-writer is now carousel-maker. It writes the slides and designs them too: 3 styles, 7 kinds of slide, 4 sizes, your colours, logo and photos, saved as PNG and as PDF for LinkedIn. Show it carousels you already have, or one you like, and it copies the look and keeps it for the next ones.

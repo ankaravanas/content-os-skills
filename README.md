@@ -94,7 +94,7 @@ The idea, typed as it came: *"I take a photo of my handwritten supplier list, gi
 | Skill | What you get | Try saying |
 |---|---|---|
 | [carousel-maker](skills/carousel-maker) | Finished slides as images, with your colours, logo and photos, in 3 styles or in the look of your older posts | "Make a carousel that looks like my last one" |
-| [video-editor](skills/video-editor) | Raw footage turned into a finished reel, with word by word captions and 17 animated effects, or an exact plan for CapCut | "Edit this video into a reel" |
+| [video-editor](skills/video-editor) | Raw footage turned into a finished reel, with word by word captions and 22 animated effects, or an exact plan for CapCut | "Edit this video into a reel" |
 
 ### Check
 
@@ -118,7 +118,7 @@ The idea, typed as it came: *"I take a photo of my handwritten supplier list, gi
 2. Download the ZIP of the skill you want from the [latest release](https://github.com/ankaravanas/content-os-skills/releases/latest).
 3. Open [claude.ai/plugins](https://claude.ai/plugins), choose **Add**, then **Upload plugin**, and pick the ZIP. If your sidebar shows **Customize**, use **Skills > + > Create skill > Upload a skill**.
 
-Want them all? `all-skills.zip` holds the 15 ZIPs. Open it and upload the ones you need, one at a time. If Safari unpacks a download into a folder, right-click the folder and choose **Compress**.
+Want them all? Upload `content-os-plugin.zip`, 1 file with all 15. `all-skills.zip` holds the 15 separate ZIPs, if you prefer to choose. If Safari unpacks a download into a folder, right-click the folder and choose **Compress**.
 
 [Claude's own guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current steps.
 
@@ -132,6 +132,10 @@ All 15 at once:
 ```
 
 You can then call one by name, for example `/content-os:hook-writer`.
+
+### Codex
+
+Write: *"Install all the skills from https://github.com/ankaravanas/content-os-skills"*. This is the way to go for `video-editor` if you use ChatGPT, because the video is made on your computer.
 
 ### ChatGPT
 
@@ -149,7 +153,7 @@ Run `brand-voice` once at the beginning. The writing skills look for the file it
 
 ### What carousel-maker needs
 
-To make the images it needs an app that runs commands on your computer, such as Claude Code, with Python 3.9 or newer and Chrome, Edge, Brave or Chromium. There is nothing else to install. Anywhere else you get the text of every slide and what it shows.
+To make the images it needs an app that runs commands on your computer, such as Claude Code or Codex, with Python 3.9 or newer and Chrome, Edge, Brave or Chromium. There is nothing else to install. Anywhere else you get the text of every slide and what it shows.
 
 ### What video-editor puts on your video
 
@@ -157,17 +161,18 @@ You talk to the camera. It cuts the pauses and the repeated takes, writes the ca
 
 | Under your face | Around you | Your whole screen |
 |---|---|---|
-| A chat that writes itself | You, cut out of the room like a sticker | Your video inside a phone |
+| A chat that writes itself | A magazine cover, with the title behind your head | Warmer, cooler or black and white colours |
+| The plan of the video, scene by scene | You, cut out of the room like a sticker | Your video inside a phone |
 | Notifications that drop in | A new background that opens behind you | A screenshot, with you in a circle |
 | A number that counts up | A giant word behind your head | One huge word, with a jump closer |
-| A checklist that ticks as you speak | Logos that circle around you | |
+| A checklist that ticks as you speak | Your logos or videos circling around you | Your videos above, you below |
 | Before and after, with the old way crossed out | | |
 
-There are 17 in total. [See them all](skills/video-editor/references/effects.md). You do not choose them one by one: say "edit this into a reel" and it picks them from what you say. Then ask for changes in your own words.
+There are 22 in total, 4 caption fonts and 5 colour looks. [See them all](skills/video-editor/references/effects.md). You do not choose them one by one: say "edit this into a reel" and it picks them from what you say. Then ask for changes in your own words.
 
 ### The first time with video-editor
 
-In Claude Code it makes the finished video file. The first time, it checks your computer, tells you what is missing and asks before it installs anything:
+It makes the finished video file in Claude with code execution on, in Claude Code and in Codex. The first time, it installs what it needs. On your own computer it asks first:
 
 | Tool | What it does |
 |---|---|

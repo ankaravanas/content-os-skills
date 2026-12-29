@@ -28,6 +28,14 @@ function add(parent, html) {
   parent.append(node);
   return node;
 }
+/* a video inside a card, or one still frame of a strip when `only` is given */
+function film(parent, clip, w, h, style, t, end, only) {
+  const node = add(parent, `<div class="clip" style="width:${w}px;height:${h}px;background-image:url(${clip.src});background-size:${clip.across * w}px ${clip.down * h}px;${style}"></div>`), go = { p: 0 };
+  const show = n => { node.style.backgroundPosition = `${-(n % clip.across) * w}px ${-Math.floor(n / clip.across) * h}px`; };
+  show(only ?? 0);
+  if (only === undefined) tl.fromTo(go, { p: 0 }, { p: end - t, duration: end - t, ease: 'none', onUpdate: () => show(Math.floor(go.p * clip.rate + .001) % clip.count) }, t);
+  return node;
+}
 /* shrink a line until it fits its width */
 function fit(node, width) {
   let size = parseFloat(getComputedStyle(node).fontSize);
@@ -151,12 +159,19 @@ const EFFECTS = {
     tl.fromTo(big, { scale: 1 }, { scale: 1.07, duration: .12, yoyo: true, repeat: 1 }, t + .25 + d);
   },
   /* 2 to 4 square tiles with an icon, a logo or a photo */
-  tiles({ e, front, at }) {
+  tiles({ e, front, t, end, at }) {
     const many = e.items.length, gap = 26, size = Math.min(300, (960 - gap * (many - 1)) / many), left = (1080 - many * size - gap * (many - 1)) / 2;
     e.items.forEach((item, n) => {
-      const node = add(front, `<div class="card mid" style="left:${left + n * (size + gap)}px;top:${e.y ?? 1100}px;width:${size}px;height:${size * 1.06}px;flex-direction:column;gap:${size * .07}px;color:var(--accent-text)"><div class="mid" style="width:${size * .54}px;height:${size * .54}px;border-radius:30px;background:${item.image ? '#fff' : SOFT}">${sign(item, size * .32)}</div><div class="heavy fit" style="font-size:42px;color:var(--ink)">${safe(item.text)}</div></div>`);
+      const node = add(front, `<div class="card mid" style="left:${left + n * (size + gap)}px;top:${e.y ?? 1100}px;width:${size}px;height:${size * 1.06}px;flex-direction:column;gap:${size * .07}px;color:var(--accent-text)"><div class="mid" style="width:${size * .54}px;height:${size * .54}px;border-radius:30px;overflow:hidden;background:${item.image ? '#fff' : SOFT}">${item.clip ? '' : sign(item, size * .32)}</div><div class="heavy fit" style="font-size:42px;color:var(--ink)">${safe(item.text)}</div></div>`);
       fit(node.lastElementChild, size - 30);
+      if (item.clip) film(node.firstElementChild, item.clip, size * .54, size * .96, '', t, end);
       pop(node, at(item, n), { y: 200, scale: .4, opacity: 0, rotation: n % 2 ? 14 : -14 }, .42);
+      if (item.cross) {
+        const s = (e.at ?? t + (end - t) * .6) + n * .08;
+        const line = add(node, `<svg class="abs" style="left:0;top:0;overflow:visible" width="${size}" height="${size * 1.06}"><path d="M${size * .12} ${size * .9}L${size * .88} ${size * .16}" stroke="var(--ink)" stroke-width="18" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1"/></svg>`);
+        tl.fromTo(line, { opacity: 0 }, { opacity: 1, duration: .02 }, s).fromTo(line.firstElementChild, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .22, ease: 'power2.inOut' }, s);
+        tl.to([...node.children].slice(0, 2), { opacity: .35, filter: 'grayscale(1)', duration: .22 }, s).to(node, { scale: .93, duration: .22 }, s);
+      }
     });
   },
   /* the old way is crossed out, the new one lands */
@@ -229,8 +244,10 @@ const EFFECTS = {
       add(layer, `<svg class="abs line" style="left:0;top:0" width="1080" height="1920" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 18" stroke-linecap="round"><path d="M${540 - rx} ${y}A${rx} ${ry} 0 0 ${half ? 0 : 1} ${540 + rx} ${y}"/></svg>`);
       tl.fromTo(layer.querySelector(':scope > .line'), { opacity: 0 }, { opacity: .8, duration: .3 }, t);
       e.items.forEach((item, n) => {
-        const node = add(layer, `<div class="card mid" style="left:${540 - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:44px;flex-direction:column;gap:8px;color:var(--accent-text)">${sign(item, item.text ? 76 : 92)}${item.text ? `<span class="heavy fit" style="font-size:28px;color:var(--ink)">${safe(item.text)}</span>` : ''}</div>`);
-        if (item.text) fit(node.lastElementChild, size - 16);
+        const w = item.clip ? 200 : size, h = item.clip ? 340 : size;
+        const node = add(layer, `<div class="card mid" style="left:${540 - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;border-radius:${item.clip ? 28 : 44}px;overflow:hidden;flex-direction:column;gap:8px;color:var(--accent-text)">${item.clip ? '' : sign(item, item.text ? 76 : 92)}${item.text ? `<span class="heavy fit" style="font-size:28px;color:var(--ink)">${safe(item.text)}</span>` : ''}</div>`);
+        if (item.text) fit(node.lastElementChild, w - 16);
+        if (item.clip) node.prepend(film(node, item.clip, item.text ? 160 : 184, item.text ? 270 : 324, 'border-radius:20px', t, end));
         const go = { p: 0 }, start = n / e.items.length * 2 * Math.PI;
         const place = () => {
           const a = start + go.p * turns * 2 * Math.PI, near = Math.sin(a), grow = Math.min(1, go.p * (end - t) / .4);
@@ -244,24 +261,27 @@ const EFFECTS = {
   /* the video plays inside a phone, with labels around it */
   phone({ e, back, front, t, end, at, box }) {
     const page = add(back, `<div class="fill" style="background:${SOFT}"></div>`);
-    tl.fromTo(page, { opacity: 0 }, { opacity: 1, duration: .1 }, t).to(page, { opacity: 0, duration: .05 }, end - .05);
+    tl.fromTo(page, { opacity: 0 }, { opacity: 1, duration: .1 }, t);
+    if (!e.last) tl.to(page, { opacity: 0, duration: .05 }, end - .05);
     shape(page, 930, 330, 240, 'color-mix(in srgb, var(--accent) 60%, #fff)', t + .1);
     shape(page, 120, 1420, 300, 'color-mix(in srgb, var(--ink) 18%, #fff)', t + .15);
     const line = 22 / box.scale, frame = add(front, `<div class="abs" style="left:${-line}px;top:${-line}px;width:${1080 + 2 * line}px;height:${1920 + 2 * line}px;border:${line}px solid #101014;border-radius:${120 + line}px;box-shadow:0 60px 140px rgba(0,0,0,.25)"><div class="abs" style="left:50%;top:40px;width:300px;height:84px;margin-left:-150px;border-radius:50px;background:#101014"></div></div>`);
     frame.style.transformOrigin = `${line}px ${line}px`;
     const home = { x: box.x, y: box.y, scale: box.scale };
-    tl.fromTo(frame, { x: 0, y: 0, scale: 1 }, { ...home, duration: .45, ease: 'power2.out' }, t).fromTo(frame, home, { x: 0, y: 0, scale: 1, duration: .3, ease: 'power2.in', immediateRender: false }, end - .3);
+    tl.fromTo(frame, { x: 0, y: 0, scale: 1 }, { ...home, duration: .45, ease: 'power2.out' }, t);
+    if (!e.last) tl.fromTo(frame, home, { x: 0, y: 0, scale: 1, duration: .3, ease: 'power2.in', immediateRender: false }, end - .3);
     [[60, 480, -8], [640, 640, 7], [50, 1010, 6], [650, 1190, -7]].slice(0, (e.items || []).length).forEach(([x, y, r], n) => {
       const item = e.items[n], node = add(front, `<div class="abs pill" style="${x < 500 ? `left:${x}px` : 'right:50px'};top:${y}px;padding:20px 34px 20px 26px;font-size:44px;rotate:${r}deg;${n % 2 ? 'background:var(--ink);color:var(--on-ink)' : ''}">${sign(item, 46, 2.3)}<span class="fit">${safe(item.text)}</span></div>`);
       fit(node.lastElementChild, 330);
       pop(node, Math.max(t + .45, at(item, n)), { scale: 0, opacity: 0 });
-      tl.to(node, { opacity: 0, scale: .6, duration: .14 }, end - .42);
+      if (!e.last) tl.to(node, { opacity: 0, scale: .6, duration: .14 }, end - .42);
     });
   },
   /* a picture takes the screen and the person stays in a circle */
   corner({ e, back, front, t, end, box }) {
     const page = add(back, `<div class="fill" style="background:${PALE}"></div>`), w = Math.min(960, (e.text ? 780 : 860) * e.ratio), h = w / e.ratio;
-    tl.fromTo(page, { opacity: 0 }, { opacity: 1, duration: .1 }, t).to(page, { opacity: 0, duration: .05 }, end - .05);
+    tl.fromTo(page, { opacity: 0 }, { opacity: 1, duration: .1 }, t);
+    if (!e.last) tl.to(page, { opacity: 0, duration: .05 }, end - .05);
     const picture = add(page, `<div class="card" style="left:${(1080 - w) / 2 - 12}px;top:${Math.max(e.text ? 350 : 230, 720 - h / 2)}px;padding:12px;border-radius:38px"><img src="${safe(e.image)}" style="width:${w}px;height:${h}px;border-radius:28px"></div>`);
     tl.fromTo(picture, { y: 240, opacity: 0, scale: .9 }, { y: 0, opacity: 1, scale: 1, duration: .5, ease: 'power3.out' }, t);
     tl.to(picture, { scale: 1.035, duration: end - t - .5, ease: 'none' }, t + .5);
@@ -272,7 +292,86 @@ const EFFECTS = {
     }
     const circle = add(front, `<div class="abs" style="left:${box.x - 10}px;top:${box.y - 10}px;width:${box.size + 20}px;height:${box.size + 20}px;border-radius:50%;border:12px solid #fff;box-shadow:0 0 0 7px var(--accent)"></div>`);
     pop(circle, t + .3, { scale: 1.3, opacity: 0 }, .25, 'power2.out');
-    tl.to(circle, { opacity: 0, duration: .08 }, end - .34);
+    if (!e.last) tl.to(circle, { opacity: 0, duration: .08 }, end - .34);
+  },
+  /* a magazine cover: the title goes behind the head */
+  cover({ e, back, front, t, end }) {
+    const colour = e.colour || '#fff', on = `color:${colour};text-shadow:0 4px 24px rgba(0,0,0,.45)`;
+    const title = fit(add(back, `<div class="abs elegant" style="left:40px;width:1000px;text-align:center;top:${e.y ?? 70}px;font-size:430px;line-height:1;white-space:nowrap;${on}">${safe(e.text)}</div>`), 900);
+    title.style.top = `${(e.y ?? 70) + (430 - parseFloat(getComputedStyle(title).fontSize)) * .45}px`;
+    tl.fromTo(title, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, t);
+    tl.fromTo(add(front, '<div class="abs" style="left:0;right:0;bottom:0;height:1000px;background:linear-gradient(transparent,rgba(8,9,14,.72) 45%)"></div>'), { opacity: 0 }, { opacity: 1, duration: .4 }, t);
+    const frame = add(front, `<div class="abs" style="inset:44px;border:4px solid ${colour}"></div>`);
+    tl.fromTo(frame, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .6, ease: 'power2.inOut' }, t);
+    if (e.date) pop(add(front, `<div class="abs" style="right:84px;top:76px;font-size:34px;${on}">${safe(e.date)}</div>`), t + .3, { opacity: 0, y: -20 }, .3, 'power2.out');
+    (e.items || []).slice(0, 3).forEach((item, n) => {
+      const line = add(front, `<div class="abs" style="left:84px;top:${1130 + n * 118}px;width:560px;font-size:44px;line-height:1.12;${on}">${n ? '' : `<div style="width:90px;height:8px;margin-bottom:16px;background:${colour}"></div>`}<span class="${n ? '' : 'heavy'}">${safe(item.text)}</span></div>`);
+      if (!n) line.style.top = '1096px';
+      pop(line, item.at ?? t + .4 + n * .14, { opacity: 0, x: -60 }, .35, 'power3.out');
+    });
+    let x = 0;
+    const bars = [3, 1, 2, 4, 1, 3, 1, 1, 4, 2, 1, 3, 2, 1, 4, 1, 2, 3, 1, 2].map((w, n) => { const bar = n % 2 ? '' : `<rect x="${x}" width="${w * 4}" height="92"/>`; x += w * 4; return bar; }).join('');
+    pop(add(front, `<div class="abs" style="right:84px;top:1330px;padding:14px 16px;background:#fff"><svg width="${x}" height="92" fill="#111">${bars}</svg></div>`), t + .6, { opacity: 0, y: 40 }, .35, 'power3.out');
+  },
+  /* one big word after the other behind the person, each in its own letters */
+  kinetic({ e, back, t, end, at }) {
+    const room = add(back, `<div class="fill" style="background:var(--ink)"></div>`), looks = ['heavy', 'elegant', 'condensed', 'hand'];
+    tl.fromTo(room, { opacity: 0 }, { opacity: e.dark ?? .55, duration: .2 }, t);
+    e.items.forEach((item, n) => {
+      const s = at(item, n), next = e.items[n + 1], stop = next ? at(next, n + 1) : end, name = item.style === 'clean' ? 'heavy' : item.style || looks[n % 4];
+      const node = fit(add(back, `<div class="abs ${name}" style="left:30px;width:1020px;top:${e.y ?? 90}px;height:420px;line-height:420px;font-size:${name === 'condensed' ? 520 : 400}px;text-align:center;white-space:nowrap;color:${item.colour || (n % 2 ? '#fff' : 'var(--accent)')}">${safe(item.text)}</div>`), 1010);
+      tl.fromTo(node, { opacity: 0, y: 130, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.6)' }, s);
+      if (stop - s > .4) tl.to(node, { scale: 1.05, duration: stop - s - .3, ease: 'none' }, s + .26);
+      if (next) tl.to(node, { opacity: 0, duration: .06 }, stop - .03);
+    });
+  },
+  /* pictures, videos or icons in the top half, the person in the lower half */
+  split({ e, back, front, t, end, at }) {
+    add(back, `<div class="fill" style="background:${e.colour || PALE}"></div>`);
+    const many = e.items.length, w = many === 1 ? 480 : many === 2 ? 390 : 306, h = e.items.some(i => i.clip || i.image) ? Math.min(640, w * 16 / 9) : w;
+    if (e.text) pop(fit(add(front, `<div class="abs heavy" style="left:60px;width:960px;text-align:center;top:120px;font-size:76px;white-space:nowrap">${safe(e.text)}</div>`), 940), t, { y: -50, opacity: 0 }, .3);
+    e.items.forEach((item, n) => {
+      const node = add(front, `<div class="card mid" style="left:${(1080 - many * w - (many - 1) * 24) / 2 + n * (w + 24)}px;top:${(e.text ? 545 : 500) - h / 2}px;width:${w}px;height:${h}px;border-radius:36px;overflow:hidden;flex-direction:column;gap:26px;color:var(--accent-text)">${item.clip ? '' : item.image ? `<img src="${safe(item.image)}" style="width:${w}px;height:${h}px;object-fit:cover">` : icon(item.icon, w * .42)}${item.text ? `<span class="${item.clip || item.image ? 'abs' : ''} heavy fit" style="${item.clip || item.image ? 'bottom:22px;padding:14px 24px;border-radius:20px;background:#fff;' : ''}font-size:40px;color:var(--ink)">${safe(item.text)}</span>` : ''}</div>`);
+      if (item.text) fit(node.lastElementChild, w - 40);
+      if (item.clip) node.prepend(film(node, item.clip, w, w * 16 / 9, '', t, end));
+      pop(node, at(item, n), { y: 260, scale: .7, opacity: 0, rotation: (n - (many - 1) / 2) * 8 }, .42, 'back.out(1.4)');
+      tl.to(node, { y: n % 2 ? 12 : -12, duration: Math.max(.3, end - at(item, n) - .45), ease: 'sine.inOut' }, at(item, n) + .43);
+    });
+  },
+  /* the video on an editor's timeline: the bad parts are cut out and the rest closes up */
+  timeline({ e, front, t, end }) {
+    const y = e.y ?? 1060, s = e.at ?? t + (end - t) * .45, wide = 856, one = wide / 8, bad = [2, 5];
+    const page = add(front, `<div class="card" style="left:70px;top:${y}px;width:940px;height:400px;padding:0 42px;overflow:hidden;background:var(--ink);color:var(--on-ink)"><div class="row heavy" style="height:92px;gap:18px;font-size:40px">${icon('camera', 46)}<span class="fit">${safe(e.text)}</span></div></div>`);
+    fit(page.querySelector('.fit'), 740);
+    pop(page, t, { y: 200, scale: .9, opacity: 0 }, .4, 'back.out(1.3)');
+    for (let n = 0; n < 8; n++) {
+      const cut = bad.includes(n), left = 42 + n * one, move = -one * bad.filter(b => b < n).length;
+      const part = add(page, `<div class="abs" style="left:${left}px;top:100px;width:${one - 5}px;height:258px"></div>`);
+      film(part, e.frames, one - 5, (one - 5) * 16 / 9, 'border-radius:12px;height:158px', t, end, n % e.frames.count);
+      const sound = add(part, `<div class="row" style="height:76px;margin-top:16px;gap:4px;padding:0 6px;border-radius:12px;background:rgba(255,255,255,.12)"></div>`);
+      for (let k = 0; k < 11; k++) add(sound, `<i style="flex:1;border-radius:3px;background:var(--accent);height:${cut ? 6 : 16 + 44 * Math.abs(Math.sin(n * 2.3 + k * 1.7))}px"></i>`);
+      if (cut) {
+        const red = add(part, `<div class="abs mid" style="inset:0;border-radius:12px;background:rgba(214,48,49,.82);color:#fff">${icon('cross', 58, 3)}</div>`);
+        tl.fromTo(red, { opacity: 0 }, { opacity: 1, duration: .15 }, s - .4).to(part, { opacity: 0, scaleY: 0, duration: .2, ease: 'power2.in' }, s);
+      } else if (move) tl.to(part, { x: move, duration: .35, ease: 'power3.inOut' }, s + .16);
+    }
+    const head = add(page, `<div class="abs" style="left:40px;top:92px;width:7px;height:274px;border-radius:4px;background:#fff"></div>`);
+    tl.fromTo(head, { x: 0 }, { x: wide * .74, duration: end - t - .2, ease: 'none' }, t + .2);
+  },
+  /* the plan of the video, scene by scene */
+  storyboard({ e, front, t, at }) {
+    const many = e.items.length, rows = Math.ceil(many / 3), y = e.y ?? 1010;
+    const page = add(front, `<div class="card" style="left:60px;top:${y}px;width:960px;padding:26px 32px 28px"><div class="heavy fit" style="font-size:46px;margin-bottom:18px;height:50px">${safe(e.title)}</div><div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px"></div></div>`), grid = page.lastElementChild;
+    fit(page.firstElementChild, 890);
+    e.items.forEach((item, n) => {
+      const node = add(grid, `<div style="border-radius:24px;background:${PALE};padding:14px;height:${rows > 1 ? 178 : 300}px;overflow:hidden"><div class="shot" style="height:${rows > 1 ? 104 : 200}px;border-radius:16px;overflow:hidden;position:relative">${item.image ? `<img src="${safe(item.image)}" style="width:100%;height:100%;object-fit:cover">` : ''}<span class="abs dot" style="left:10px;top:10px;width:46px;height:46px;font-size:27px;font-weight:900;z-index:2">${n + 1}</span></div><div class="heavy fit" style="font-size:32px;margin-top:12px">${safe(item.text)}</div></div>`), shot = node.firstElementChild;
+      fit(node.lastElementChild, 250);
+      const wide = shot.offsetWidth;
+      if (item.clip) film(shot, item.clip, wide, wide * 16 / 9, `margin-top:${rows > 1 ? -150 : -110}px`, t, t + .1, 0);
+      else if (!item.image) film(shot, e.frames, wide, wide * 16 / 9, `margin-top:${rows > 1 ? -150 : -110}px`, t, t + .1, n % e.frames.count);
+      pop(node, at(item, n), { y: 60, scale: .6, opacity: 0 }, .32, 'back.out(1.6)');
+    });
+    pop(page, t, { y: 220, scale: .9, opacity: 0 }, .4, 'back.out(1.2)');
   },
 };
 
@@ -292,7 +391,7 @@ function build(data, layer) {
       const shown = layer === (n ? 'front' : 'back') ? 1 : 0;
       tl.fromTo(scene, { opacity: 0 }, { opacity: shown, duration: .001 }, t);
       if (e.last) return;
-      if (!['phone', 'corner'].includes(e.effect)) tl.to(scene, { opacity: 0, duration: .16 }, end - .16);
+      if (!['phone', 'corner', 'split'].includes(e.effect)) tl.to(scene, { opacity: 0, duration: .16 }, end - .16);
       tl.to(scene, { opacity: 0, duration: .001 }, end - .002);
     });
   }

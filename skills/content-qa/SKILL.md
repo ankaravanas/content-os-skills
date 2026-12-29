@@ -4,7 +4,7 @@ description: Grades a finished piece of content from A to F with evidence, as an
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Content QA

@@ -22,7 +22,9 @@ FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 W, H, FPS = 1080, 1920, 30
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
-OUR_FONT = Path(__file__).resolve().parent.parent / "fonts" / "InterTight.ttf"
+OUR_FONTS = Path(__file__).resolve().parent.parent / "fonts"
+OUR_FONT = OUR_FONTS / "InterTight.ttf"
+STYLES = {"clean": 74, "condensed": 104, "elegant": 82, "hand": 76, "none": 0}  # caption style: letter size
 FONTS = [
     "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
     "C:/Windows/Fonts/arialbd.ttf",
@@ -94,9 +96,9 @@ def can_write(path, text):
     return all(bytes(font.getmask(c)) != missing for c in set(text) if c.isalnum())
 
 
-def draw_caption(image, words, spoken, middle, font_path, accent):
+def draw_caption(image, words, spoken, middle, font_path, accent, size=74):
     """White words with a dark edge. The word being said takes the colour of the brand."""
-    draw, size = ImageDraw.Draw(image), 74
+    draw = ImageDraw.Draw(image)
     while True:
         font = typeface(font_path, size)
         gap, widths = draw.textlength(" ", font=font), [draw.textlength(w, font=font) for w in words]
@@ -107,7 +109,7 @@ def draw_caption(image, words, spoken, middle, font_path, accent):
     x = (W - width) / 2
     for n, (word, wide) in enumerate(zip(words, widths)):
         draw.text((x, middle), word, font=font, fill=accent if n == spoken else "white", anchor="lm",
-                  stroke_width=round(size * .1), stroke_fill=(12, 12, 16, 255))
+                  stroke_width=round(size * (.055 if "Elegant" in str(font_path) else .1)), stroke_fill=(12, 12, 16, 255))
         x += wide + gap
 
 
@@ -132,15 +134,18 @@ def draw_text(image, text, middle, size, font_path, ink, plate):
         y += step
 
 
-def text_layer(folder, total, captions, hook, caption_y, font, accent, moved):
+def text_layer(folder, total, captions, hook, caption_y, font, accent, moved, looks):
     """One transparent image for every moment the text changes, as an ffmpeg concat list.
 
     `moved` holds the moments when captions leave their usual place: they go on the seam when something
-    is above the speaker, and lower when an effect needs their place.
+    is above the speaker, and lower when an effect needs their place. `looks` holds the caption style of every
+    moment, the first one for the rest of the video.
     """
     times = {0.0, total}
     for a, b, _ in moved:
         times.update((a, b))
+    for a, b, _, _ in looks:
+        times.update((max(0, a), min(total, b)))
     for words, a, b in captions:
         times.update((a, b, *(w[1] for w in words)))
     if hook:
@@ -155,7 +160,9 @@ def text_layer(folder, total, captions, hook, caption_y, font, accent, moved):
             if start <= middle < end:
                 y = next((y for a, b, y in moved if a <= middle < b), caption_y)
                 spoken = sum(w[1] <= middle for w in words) - 1
-                draw_caption(image, [w[0] for w in words], spoken, y, font, accent)
+                _, _, face, size = next(k for k in looks[::-1] if k[0] <= middle < k[1])
+                if size:
+                    draw_caption(image, [w[0] for w in words], spoken, y, face, accent, size)
                 break
         name = f"t{i:04}.png"
         image.save(folder / name)
@@ -201,7 +208,8 @@ def main():
     except (OSError, ValueError) as error:
         stop(f"cannot read {plan_path.name}: {error}")
     source, output = base / plan["source"], base / plan["output"]
-    moving = [i for i in plan.get("inserts", []) if i.get("effect")]
+    colour = sorted((i for i in plan.get("inserts", []) if i.get("effect") == "look"), key=lambda i: i["at"])
+    moving = [i for i in plan.get("inserts", []) if i.get("effect") and i["effect"] != "look"]
     inserts = [i for i in plan.get("inserts", []) if not i.get("effect")]
     if moving and not setup.EFFECTS.exists():
         stop(f"the animated effects are not installed yet. Run: {setup.RUN} --effects")
@@ -222,7 +230,10 @@ def main():
         if not 0 <= a < b <= length + 0.05:
             stop(f"piece {a} to {b} is outside the video (0 to {length:.2f})")
     total = sum(b - a for a, b in keep)
-    wrong = effects.check(moving, base, total)
+    wrong = effects.check(moving, base, total) + effects.check_looks(colour, plan.get("look"), total)
+    changes = plan.get("caption_changes", [])
+    wrong += [f"unknown caption style '{s}'. Use one of: {', '.join(STYLES)}" for s in
+              [plan.get("caption_style", "clean"), *(c.get("style") for c in changes)] if s not in STYLES]
     for item in inserts:
         if item.get("mode", "full") not in ("full", "top", "card"):
             stop(f"unknown insert mode {item['mode']}")
@@ -258,16 +269,18 @@ def main():
         graph.append(f"[{i}:a:0]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,"
                      f"afade=t=in:d=0.01,afade=t=out:st={max(b - a - 0.01, 0):.3f}:d=0.01[a{i}]")
     graph.append("".join(f"[v{i}][a{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[base][sound]")
+    coloured, current = effects.looks(colour, plan.get("look"))
+    graph += coloured
     with tempfile.TemporaryDirectory() as temporary:
         inserts = make_graphics(inserts, plan.get("brand", {}), font, Path(temporary))
-        current, n = "base", len(keep)
+        n = len(keep)
         if moving:  # the cut comes first as its own video, because the person is cut out of it
             face, cut = plan.get("face", [.5, .36]), Path(temporary) / "cut.mov"
-            graph.append(f"[base]{effects.zoom(moving, face) or 'null'},format=yuv420p[cut]")
+            graph.append(f"[{current}]{effects.zoom(moving, face) or 'null'},format=yuv420p[cut]")
             run([*command, "-filter_complex", ";".join(graph), "-map", "[cut]", "-map", "[sound]", "-c:v", "libx264", "-preset", "veryfast",
                  "-crf", "10", "-c:a", "pcm_s16le", str(cut)])
             command, graph = [FFMPEG, "-y", "-v", "error", "-i", str(cut)], ["[0:v:0]null[base]", "[0:a:0]anull[sound]"]
-            n = 1
+            current, n = "base", 1
         for k, item in enumerate(inserts):
             path, at, seconds = base / item["file"], float(item["at"]), float(item["for"])
             mode = item["mode"]
@@ -299,16 +312,28 @@ def main():
             print(f"Drawing {len(moving)} effects...", flush=True)
             try:
                 found, frames = effects.groups(moving)
-                layers = effects.draw(found, frames, plan.get("brand", {}), base, Path(temporary), total)
-                current, n = effects.layer_on(cut, found, layers, face, Path(temporary), FFMPEG, command, graph, current, n)
+                layers = effects.draw(found, frames, plan.get("brand", {}), base, Path(temporary), total, cut, FFMPEG)
+                current, n = effects.layer_on(cut, found, layers, face, Path(temporary), FFMPEG, command, graph, current, n, total)
             except RuntimeError as error:
                 stop(error)
 
         if font:
             moved = [(i["at"], i["at"] + i["for"], H // 2) for i in inserts if i["mode"] == "top"]
-            moved += [(i["at"], i["at"] + i["for"], effects.CAPTIONS) for i in moving if i["effect"] not in effects.HIGH]
+            moved += [(i["at"], i["at"] + i["for"], H // 2 if i["effect"] == "split" else effects.CAPTIONS)
+                      for i in moving if i["effect"] not in effects.HIGH]
+            said = "".join(w[0] for c in captions for w in c[0])
+
+            def style(name):
+                """The font file and size of a caption style. A font that misses a letter gives its place to the usual one."""
+                path = OUR_FONTS / f"{effects.FACES.get(name)}.ttf"
+                if name in ("clean", "none") or not can_write(path, said):
+                    return font, STYLES[name] if name in ("clean", "none") else STYLES["clean"]
+                return str(path), STYLES[name]
+
+            looks = [(-1, total + 1, *style(plan.get("caption_style", "clean")))]
+            looks += [(c["at"], c["at"] + c["for"], *style(c["style"])) for c in changes]
             layer = text_layer(Path(temporary), total, captions, hook, int(plan.get("caption_y", 1400)), font,
-                               plan.get("brand", {}).get("accent", "#ffb703"), moved)
+                               plan.get("brand", {}).get("accent", "#ffb703"), moved, looks)
             command += ["-f", "concat", "-i", str(layer)]
             graph.append(f"[{n}:v:0]fps={FPS},format=rgba[text];[{current}][text]overlay=0:0:eof_action=repeat[texted]")
             current = "texted"
@@ -324,7 +349,7 @@ def main():
             elapsed += b - a
             moments.update((elapsed - 0.05, elapsed + 0.05))
         moments.update(i["at"] + i["for"] / 2 for i in inserts)
-        moments.update(i["at"] + i["for"] * part for i in moving for part in (.3, .8))
+        moments.update(i["at"] + i["for"] * part for i in moving + colour for part in (.3, .8))
         moments = sorted(m for m in moments if 0 <= m < total)[:40]
         columns = min(6, len(moments))
         sheet = Image.new("RGB", (columns * 270, -(-len(moments) // columns) * 510), "white")

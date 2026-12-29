@@ -1,6 +1,6 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
-#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Tight"; font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "clean"; font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
 .scene, .fill { position: absolute; inset: 0; }
 .abs { position: absolute; }
 .row { display: flex; align-items: center; }
@@ -13,4 +13,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: transp
 .fit { white-space: nowrap; }
 .giant { font-weight: 900; letter-spacing: -.055em; line-height: .9; white-space: nowrap; text-align: center; color: var(--accent); -webkit-text-stroke: .055em #fff; paint-order: stroke fill; filter: drop-shadow(0 12px 0 rgba(0, 0, 0, .16)); }
 svg.icon { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
+.condensed { font-family: "condensed"; font-weight: 400; letter-spacing: -.01em; }
+.elegant { font-family: "elegant"; font-weight: 400; letter-spacing: -.03em; }
+.hand { font-family: "hand"; font-weight: 400; letter-spacing: -.02em; }
+.clip { background-repeat: no-repeat; flex: none; }
 img { display: block; object-fit: contain; }

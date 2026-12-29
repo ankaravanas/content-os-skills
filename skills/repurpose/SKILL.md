@@ -4,7 +4,7 @@ description: Turns one finished piece into a chain of pieces for other channels,
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Repurpose

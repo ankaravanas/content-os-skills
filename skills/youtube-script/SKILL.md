@@ -4,7 +4,7 @@ description: Prepares a long-form YouTube video before the shoot (opening, chapt
 license: MIT
 metadata:
   author: Andreas Karavanas
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # YouTube script

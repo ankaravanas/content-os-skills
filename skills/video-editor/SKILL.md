@@ -1,11 +1,11 @@
 ---
 name: video-editor
-description: Edits talking-head footage into a finished vertical video for Reels, TikTok or Shorts, by choosing the takes, cutting pauses and repetition, and adding captions that light up word by word, an on-screen hook and 17 animated effects, such as chats, counters, checklists, the person cut out of the room or inside a phone. Sets up the tools it needs the first time, then makes the video file, or writes an exact edit plan to follow in CapCut or another editor. Use when someone has raw video or a transcript and asks to edit, cut, trim, add captions, effects or B-roll, or wants an edit plan.
+description: Edits talking-head footage into a finished vertical video for Reels, TikTok or Shorts, by choosing the takes, cutting pauses and repetition, and adding captions that light up word by word, an on-screen hook and 22 animated effects, such as chats, counters, a magazine cover with the title behind the head, videos circling the person, or the video inside a phone. Changes the colours and the caption fonts too. Sets up the tools it needs the first time, then makes the video file, or writes an exact edit plan to follow in CapCut or another editor. Use when someone has raw video or a transcript and asks to edit, cut, trim, add captions, effects or B-roll, or wants an edit plan.
 license: MIT
-compatibility: The edit plan works anywhere. Making the video file needs an app that can run commands on your computer, such as Claude Code, with Python 3.10 or newer. The skill installs the rest.
+compatibility: The edit plan works anywhere. Making the video file needs an app that can run commands, such as Claude with code execution on, Claude Code or Codex, with Python 3.10 or newer. The skill installs the rest.
 metadata:
   author: Andreas Karavanas
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Video editor
@@ -19,15 +19,16 @@ If there is a script, it is the plan. What the person said on camera wins over w
 Do this before you ask for footage. Skip it when you cannot run commands, or when they only want an edit plan.
 
 1. Run `python3 scripts/setup.py` from this skill's folder. On Windows the command may be `python` or `py`. It only looks and changes nothing.
-2. **It says READY:** go to step 1 and do not mention the setup. If it adds "without the animated effects", offer them once, with the sizes below.
-3. **It says NOT READY:** stop here. Explain in plain words, ask once if you may install, and wait for the answer:
+2. **You work in a cloud workspace, not on their computer:** do not ask. Run `python3 scripts/setup.py --effects`, and ask for internet access yourself if the app has a way to. Then go to step 1.
+3. **It says READY:** go to step 1 and do not mention the setup. If it adds "without the animated effects", offer them once, with the sizes below.
+4. **It says NOT READY, on their own computer:** stop here. Explain in plain words, ask once if you may install, and wait for the answer:
    - **ffmpeg** cuts and joins the video. **Pillow** draws the captions. **Whisper** listens and writes what is said, with the time of every word.
    - It downloads under 1 GB, once, takes a few minutes and needs 2 GB free. These tools run on their computer and do not upload the video. You do read the transcript and some still frames, so say that too.
    - It goes in one folder, `.content-os-skills` in their home folder. Nothing else on the computer changes, and deleting the folder removes it.
    - **Animated effects, their choice:** HyperFrames and its own small browser draw them, and a small model cuts the person out of the room. About 500 MB more on the disk, in the same folder. Recommend them, because they make the biggest difference. Without them the video still gets captions and simple graphics.
    Ask even if you find similar tools on the computer. The scripts are tested with this set, so do not rewrite them around another one.
-4. After a yes, run `python3 scripts/setup.py --effects` for everything, or `--install` without the effects. It finishes with a small test edit. Tell them "Ready" and ask for the footage.
-5. **No, or it fails:** say in one sentence what stopped it, and carry on with the edit plan. If Python is missing or old, send them to python.org/downloads and offer to continue after.
+5. After a yes, run `python3 scripts/setup.py --effects` for everything, or `--install` without the effects. It finishes with a small test edit. Tell them "Ready" and ask for the footage.
+6. **A download fails:** try once more, then the same package from another source you can reach. If nothing works, say in one sentence what stopped it, and use what did install. If only the effects are missing, still make the video, because the cut, the captions, `look` and the caption fonts work without them. If nothing can make a video here, name an app that can, Claude Code or Codex on their computer, and give the edit plan. If Python is missing or old, send them to python.org/downloads and offer to continue after.
 
 ## Step 1. See what you have
 
@@ -44,7 +45,7 @@ python3 scripts/transcribe.py raw.mp4
 
 It saves `raw.json` next to the video. Read it and correct names and brands there, because the captions come from it. If many words are wrong, move that file and run again with `--model large-v3-turbo`, which is slower and downloads about 1.6 GB more.
 
-If you cannot run commands, ask for a transcript with times. CapCut and most editors can export one.
+If you cannot run commands, ask for a transcript with times. CapCut and most editors can export one. Never write an edit plan from the picture alone. Without the words you cannot know which take is good or what is said twice.
 
 ## Step 2. Choose what stays
 
@@ -72,12 +73,14 @@ Go sentence by sentence:
 | Says a number that matters | `number`, counting up |
 | Compares 2 things | `versus` |
 | A customer, a message, an order | `chat` or `notifications` |
-| The big moment | `cutout`, `backdrop`, `phone` or one giant `word` |
+| Films, posts, a video being made | `timeline`, `storyboard` or `split` |
+| The big moment | `cover`, `cutout`, `backdrop`, `phone` or one giant `word` |
 | An opinion or something personal | Only the face |
 | The request at the end | `comment`, typing the word |
 
-Read `references/effects.md` for all 17 effects, their fields and where they sit. Without the effects, use the graphics in `references/edit-plan.md`: `steps`, `number`, `compare`, `word`.
+Read `references/effects.md` for all 22 effects, the colours and the caption fonts, their fields and where they sit. Without the effects, use the graphics in `references/edit-plan.md`: `steps`, `number`, `compare`, `word`.
 
+- **Calm by default.** 3 or 4 quiet effects under the chin and a face that speaks. Use the loud ones, `cover`, `kinetic`, `cutout`, `backdrop`, `orbit`, when the person asks for them or for a bold edit.
 - Screens and photos stay 2 to 3 seconds or more. 1 to 3 inserts for each part of the video.
 - It appears on the word that names it, never before.
 - Use their own material first. No stand-in for a screen they could record.

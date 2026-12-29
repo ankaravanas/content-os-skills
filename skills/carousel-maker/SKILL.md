@@ -5,7 +5,7 @@ license: MIT
 compatibility: The text works anywhere. Making the images needs an app that can run commands on your computer, such as Claude Code, with Python 3.9 or newer and Chrome, Edge, Brave or Chromium. It installs nothing.
 metadata:
   author: Andreas Karavanas
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Carousel maker

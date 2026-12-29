@@ -2,6 +2,8 @@
 
 ## The plan, for any editor
 
+Write it only after you have the words with their times.
+
 **Length:** 1:52 raw, 0:41 final
 
 | # | From | To | What they say | We see | Text on screen |
@@ -51,6 +53,8 @@
 | `closer` | From 1 to 1.25. Crops in and lifts a face that sits low in the frame. Default 1 |
 | `brand` | `ink` is the background of the graphics, `accent` the colour that stands out |
 | `face_y` | In `top` mode, which part of the frame goes in the lower half, counted from the top. Default 300 |
+| `look` | Colours of the whole picture: `warm`, `cool`, `bright`, `contrast`, `mono` |
+| `caption_style`, `caption_changes` | Fonts of the captions. See `references/effects.md` |
 | `caption_y` | Middle of the captions. Default 1400 |
 | `font` | Path to a bold font file, if you do not want the one that comes with the skill |
 
